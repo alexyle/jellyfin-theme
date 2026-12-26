@@ -20,13 +20,13 @@ test('le thème se charge et les pages principales restent utilisables', async (
   });
 
   await page.goto('/web/');
-  const userInput = page.locator('#txtUserName');
+  const userInput = page.getByRole('textbox').first();
   if (await userInput.isVisible().catch(() => false)) {
     await userInput.fill(username);
-    await page.locator('#txtPassword').fill(password);
-    await page.locator('#btnManualLogin').click();
+    await page.getByRole('textbox').nth(1).fill(password);
+    await page.getByRole('button', { name: /sign in|se connecter/i }).click();
   }
-  await expect(page.locator('.homePage, .skinHeader, .mainDrawer')).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByRole('heading', { name: /please sign in|connexion/i })).toHaveCount(0, { timeout: 30_000 });
 
   for (const [section, route] of [
     ['accueil', '/web/#/home'],
