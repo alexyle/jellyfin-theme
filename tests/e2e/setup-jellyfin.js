@@ -38,6 +38,9 @@ export default async function setupJellyfin() {
     await postJson(client, '/Startup/Configuration', {
       UICulture: 'fr-FR', MetadataCountryCode: 'FR', PreferredMetadataLanguage: 'fr',
     });
+    // Jellyfin 10.10 initializes the first-user record when this wizard step is read.
+    const firstUser = await client.get(`${baseURL}/Startup/User`);
+    if (!firstUser.ok()) throw new Error(`Lecture du premier utilisateur Jellyfin impossible (${firstUser.status()}).`);
     await postJson(client, '/Startup/User', { Name: username, Password: password });
     await postJson(client, '/Startup/Complete', {});
   }
