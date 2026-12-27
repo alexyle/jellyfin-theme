@@ -34,6 +34,11 @@
     border: 0 !important;
 }
 
+.MuiAccordion-root::before {
+    content: none !important;
+    display: none !important;
+}
+
 .css-1v2vhpl{
     scrollbar-width: none;
 }
