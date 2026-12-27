@@ -2,6 +2,67 @@
     display: none;
 }
 
+/* Jellyfin marks album covers with the album icon inside itemDetailPage. */
+.itemDetailPage:has(.detailImageContainer .cardImageIcon.album) #itemBackdrop {
+    height: 0 !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    background: transparent !important;
+}
+
+.itemDetailPage:has(.detailImageContainer .cardImageIcon.album) .detailImageContainer:not(.hide-desktop):not(.hide-tv) {
+    position: absolute;
+    display: block !important;
+    width: min(30dvw, 28rem);
+    height: min(30dvw, 28rem) !important;
+    min-height: min(30dvw, 28rem) !important;
+    left: 7dvw;
+    top: 10dvh;
+    z-index: 2;
+    border-radius: 1.25rem !important;
+    overflow: hidden;
+    clip-path: inset(0 round 1.25rem);
+}
+
+.itemDetailPage:has(.detailImageContainer .cardImageIcon.album) .detailImageContainer .card.squareCard,
+.itemDetailPage:has(.detailImageContainer .cardImageIcon.album) .detailImageContainer .cardBox,
+.itemDetailPage:has(.detailImageContainer .cardImageIcon.album) .detailImageContainer .cardScalable,
+.itemDetailPage:has(.detailImageContainer .cardImageIcon.album) .detailImageContainer .cardImageContainer.coveredImage {
+    border-radius: 1.25rem !important;
+    overflow: hidden !important;
+    clip-path: inset(0 round 1.25rem);
+}
+
+.itemDetailPage:has(.detailImageContainer .cardImageIcon.album) .detailImageContainer .card.squareCard {
+    top: 0 !important;
+    margin: 0 !important;
+}
+
+.itemDetailPage:has(.detailImageContainer .cardImageIcon.album) .detailLogo {
+    display: none !important;
+}
+
+.itemDetailPage:has(.detailImageContainer .cardImageIcon.album) .detailRibbon {
+    position: absolute;
+    left: 7dvw;
+    top: calc(10dvh + min(30dvw, 28rem) + 1rem);
+    width: min(30dvw, 28rem);
+    box-sizing: border-box;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.itemDetailPage:has(.detailImageContainer .cardImageIcon.album) .detailPagePrimaryContent {
+    padding-left: 7dvw !important;
+    padding-right: 7dvw !important;
+}
+
+.itemDetailPage:has(.detailImageContainer .cardImageIcon.album) .detailPagePrimaryContent .detailSection {
+    margin-top: calc(min(30dvw, 28rem) + 14rem) !important;
+}
+
 .withBackdrop{
     background-color: transparent;
 }
@@ -40,8 +101,8 @@
 
 
 .layout-desktop .backgroundContainer {
-  background: linear-gradient(90deg, var(--jf-palette-background-default), rgba(24, 24, 24, 0) 60%),
-              linear-gradient(360deg, var(--jf-palette-background-default), rgba(24, 24, 24, 0) 60%);
+  background-image: linear-gradient(90deg, var(--jf-palette-background-default), rgba(24, 24, 24, 0) 60%),
+                    linear-gradient(360deg, var(--jf-palette-background-default), rgba(24, 24, 24, 0) 60%);
   background-size: cover;
   left: 30dvw;
   position: absolute;
