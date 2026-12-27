@@ -72,6 +72,11 @@ export default async function setupJellyfin() {
   const branding = await brandingResponse.json();
   branding.CustomCss = `@import url("${cssUrl}");`;
   await postJson(client, '/System/Configuration/Branding', branding, apiHeaders);
+  const savedBrandingResponse = await client.get(`${baseURL}/Branding/Configuration`, { headers: apiHeaders });
+  const savedBranding = await savedBrandingResponse.json();
+  if (savedBranding.CustomCss !== branding.CustomCss) {
+    throw new Error(`Le CSS personnalisé n'a pas été enregistré dans Jellyfin: ${JSON.stringify(savedBranding.CustomCss)}`);
+  }
   await client.post(`${baseURL}/Library/Refresh`, { headers: apiHeaders });
   await client.dispose();
 }

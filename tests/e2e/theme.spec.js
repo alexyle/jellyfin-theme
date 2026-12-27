@@ -7,10 +7,12 @@ const password = process.env.JELLYFIN_TEST_PASSWORD ?? 'theme-ci-password';
 const cssRoot = resolve('glassmorphism');
 
 test('le thème se charge et les pages principales restent utilisables', async ({ page }, testInfo) => {
+  let themeStylesheetRequested = false;
   await page.route('https://cdn.jsdelivr.net/gh/alexyle/jellyfin-theme@main/glassmorphism/**', async (route) => {
     const pathname = new URL(route.request().url()).pathname;
     const filename = pathname.split('/').at(-1);
     if (!filename || !filename.endsWith('.css')) return route.abort();
+    if (filename === 'theme.css') themeStylesheetRequested = true;
     try {
       const body = await readFile(resolve(cssRoot, filename));
       await route.fulfill({ status: 200, contentType: 'text/css; charset=utf-8', body });
@@ -44,8 +46,6 @@ test('le thème se charge et les pages principales restent utilisables', async (
   }
 
   await page.goto('/web/#/home');
-  await expect.poll(async () => page.evaluate(() =>
-    [...document.styleSheets].some((sheet) => sheet.href?.includes('/glassmorphism/theme.css'))
-  ), { timeout: 15_000 }).toBe(true);
+  await expect.poll(() => themeStylesheetRequested, { timeout: 15_000 }).toBe(true);
   expect(await page.locator('body').evaluate((body) => getComputedStyle(body).minHeight)).toBeTruthy();
 });
