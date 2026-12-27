@@ -30,6 +30,9 @@
     background-color: var(--jf-palette-secondary-main-transparent);
 }
 
+.MuiAccordionDetails-root {
+    border: 0 !important;
+}
 
 .css-1v2vhpl{
     scrollbar-width: none;
