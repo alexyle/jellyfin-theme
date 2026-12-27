@@ -70,7 +70,7 @@ export default async function setupJellyfin() {
   const brandingResponse = await client.get(`${baseURL}/Branding/Configuration`, { headers: apiHeaders });
   if (!brandingResponse.ok()) throw new Error('Lecture de la configuration Branding Jellyfin impossible.');
   const customCss = `@import url("${cssUrl}");`;
-  await postJson(client, '/System/Configuration/Branding', { CustomCss: customCss }, apiHeaders);
+  await postJson(client, '/System/Configuration/branding', { CustomCss: customCss }, apiHeaders);
   const savedBrandingResponse = await client.get(`${baseURL}/Branding/Configuration`, { headers: apiHeaders });
   const savedBranding = await savedBrandingResponse.json();
   if ((savedBranding.CustomCss ?? savedBranding.customCss) !== customCss) {

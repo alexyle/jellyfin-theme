@@ -31,7 +31,7 @@ request = Request(base + "/Branding/Configuration", headers=headers)
 with urlopen(request, timeout=30) as response:
     branding = json.loads(response.read())
 branding["CustomCss"] = css
-request = Request(base + "/System/Configuration/Branding", data=json.dumps(branding).encode(), headers={**headers, "Content-Type": "application/json"}, method="POST")
+request = Request(base + "/System/Configuration/branding", data=json.dumps(branding).encode(), headers={**headers, "Content-Type": "application/json"}, method="POST")
 with urlopen(request, timeout=30) as response:
     response.read()
 print("CSS enregistré dans Branding > Custom CSS.")
