@@ -1,0 +1,75 @@
+name: Theme browser tests
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  browser-tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Install FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Install Node dependencies
+        run: npm install
+      - name: Check CSS import syntax
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          import sys
+
+          errors = []
+          for path in Path('glassmorphism').glob('*.css'):
+              text = path.read_text(encoding='utf-8')
+              if re.search(r'^\s*,\s*\*::before', text, re.MULTILINE):
+                  errors.append(f'{path}: sélecteur CSS commençant par une virgule')
+              if text.count('{') != text.count('}'):
+                  errors.append(f'{path}: accolades CSS déséquilibrées')
+          if errors:
+              print('\n'.join(errors), file=sys.stderr)
+              sys.exit(1)
+          PY
+      - name: Generate the fictional Jellyfin catalogue
+        run: python demo/generate_media.py
+      - name: Start Jellyfin
+        run: |
+          docker run -d --name jellyfin-ci \
+            -p 127.0.0.1:8096:8096 \
+            -e JELLYFIN_PublishedServerUrl=http://127.0.0.1:8096 \
+            -v "$PWD/demo/media:/media:ro" \
+            jellyfin/jellyfin:10.10.7
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium firefox webkit
+      - name: Run browser and viewport matrix
+        env:
+          CI: 'true'
+          JELLYFIN_URL: http://127.0.0.1:8096
+          THEME_CSS_URL: https://cdn.jsdelivr.net/gh/alexyle/jellyfin-theme@main/glassmorphism/theme.css
+        run: npm run test:e2e
+      - name: Upload screenshots and HTML report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: jellyfin-theme-browser-results
+          path: |
+            test-results/
+            playwright-report/
+          retention-days: 14
+      - name: Show Jellyfin logs on failure
+        if: failure()
+        run: docker logs jellyfin-ci
