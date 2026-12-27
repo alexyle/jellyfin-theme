@@ -30,11 +30,7 @@
     background-color: var(--jf-palette-secondary-main-transparent);
 }
 
-.MuiAccordionDetails-root {
-    border: 0 !important;
-}
-
-.MuiAccordion-root::before {
+.MuiMenu-paper.MuiPaper-rounded::before {
     content: none !important;
     display: none !important;
 }
