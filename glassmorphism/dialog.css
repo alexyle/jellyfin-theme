@@ -30,11 +30,6 @@
     background-color: var(--jf-palette-secondary-main-transparent);
 }
 
-.MuiMenu-paper.MuiPaper-rounded::before {
-    content: none !important;
-    display: none !important;
-}
-
 .css-1v2vhpl{
     scrollbar-width: none;
 }
