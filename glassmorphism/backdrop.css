@@ -15,10 +15,9 @@
 .itemDetailPage:has(.detailImageContainer .cardImageIcon.album) .detailImageContainer:not(.hide-desktop):not(.hide-tv) {
     position: absolute;
     display: block !important;
-    width: min(30dvw, 28rem);
-    height: min(30dvw, 28rem) !important;
-    min-height: min(30dvw, 28rem) !important;
-    left: 7dvw;
+    width: 30dvw
+    height: 30dvw !important;
+    left: 4dvw;
     top: 10dvh;
     z-index: 2;
     border-radius: 1.25rem !important;
