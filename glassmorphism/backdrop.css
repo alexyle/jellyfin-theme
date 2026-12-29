@@ -15,7 +15,7 @@
 .itemDetailPage:has(.detailImageContainer .cardImageIcon.album) .detailImageContainer:not(.hide-desktop):not(.hide-tv) {
     position: absolute;
     display: block !important;
-    width: 30dvw
+    width: 30dvw;
     height: 30dvw !important;
     left: 4dvw;
     top: 4dvh;
