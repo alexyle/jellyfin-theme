@@ -1,0 +1,12 @@
+{
+  "name": "jellyfin-theme-css",
+  "private": true,
+  "scripts": {
+    "build:css": "node scripts/build-css.mjs",
+    "check:css": "node scripts/build-css.mjs --check",
+    "purge:jsdelivr": "node scripts/purge-jsdelivr.mjs"
+  },
+  "devDependencies": {
+    "clean-css": "5.3.3"
+  }
+}
