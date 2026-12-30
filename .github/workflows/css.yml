@@ -1,0 +1,68 @@
+name: Build and publish CSS
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'glassmorphism/**/*.css'
+      - 'scripts/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/css.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'glassmorphism/**/*.css'
+      - 'scripts/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/css.yml'
+  workflow_dispatch:
+    inputs:
+      purge_cache:
+        type: boolean
+        default: true
+        description: Purge jsDelivr CDN cache after building
+
+concurrency:
+  group: css-build-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build:css
+      - name: Commit generated CSS
+        id: commit_css
+        if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_dispatch'
+        run: |
+          if [[ -n "$(git status --porcelain -- 'glassmorphism/*.min.css')" ]]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -- 'glassmorphism/*.min.css'
+            git commit -m "chore(css): build minified CSS [skip ci]"
+            git push
+            echo "pushed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "pushed=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Wait for GitHub origin before CDN purge
+        if: steps.commit_css.outputs.pushed == 'true'
+        run: sleep 5
+      - name: Purge jsDelivr cache
+        if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || (github.event_name == 'workflow_dispatch' && inputs.purge_cache != false)
+        env:
+          PURGE_BRANCH: ${{ github.ref_name }}
+        run: npm run purge:jsdelivr

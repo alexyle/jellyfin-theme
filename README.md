@@ -42,9 +42,13 @@ This theme is a fork of the original design shared on Reddit: [My custom CSS for
 
 ### Liquid glass
 
-![Glassmorphism Screenshot 7](https://github.com/alexyle/jellyfin-theme/blob/main/assets/298199076-a7b851a6-323f-8412-a7bc-6362a92e0d0a.png?raw=true)
+![Liquid Glass Header](https://github.com/alexyle/jellyfin-theme/blob/main/assets/298199076-a7b851a6-323f-8412-a7bc-6362a92e0d0a.png?raw=true)
 
-![Glassmorphism Screenshot 8](https://github.com/alexyle/jellyfin-theme/blob/main/assets/298199076-a7b851a6-423f-8412-a7bc-6362a92e0d0a.png?raw=true)
+![Liquid Glass Music Player](https://github.com/alexyle/jellyfin-theme/blob/main/assets/298199076-a7b851a6-423f-8412-a7bc-6362a92e0d0a.png?raw=true)
+
+![Liquid Glass Video Player](https://github.com/alexyle/jellyfin-theme/blob/main/assets/liquid-glass-video-player.png?raw=true)
+
+![Liquid Glass Menus](https://github.com/alexyle/jellyfin-theme/blob/main/assets/liquid-glass-menu.png?raw=true)
 
 ### Backdrop support
 
@@ -62,23 +66,23 @@ Follow these simple steps to apply the Glassmorphism theme to your Jellyfin inst
 3. Paste the following CSS import link:
 
    ```css
-   @import 'https://cdn.jsdelivr.net/gh/alexyle/jellyfin-theme@main/glassmorphism/theme.css';
+   @import 'https://cdn.jsdelivr.net/gh/alexyle/jellyfin-theme@main/glassmorphism/theme.min.css';
     ```
 
-   with liquid glass (only works on Chromium-based browsers)
+   with liquid glass (full refraction on Chromium-based browsers; automatic frosted-glass fallback on Safari and Firefox)
 
    ```css
-   @import 'https://cdn.jsdelivr.net/gh/alexyle/jellyfin-theme@liquid-glass/glassmorphism/theme.css';
+   @import 'https://cdn.jsdelivr.net/gh/alexyle/jellyfin-theme@main/glassmorphism/liquid-glass.min.css';
    ```
 
 ---
 
 ## 🎛️ Customization
 
-Override any CSS custom property from [`glassmorphism/tokens.css`](./glassmorphism/tokens.css) inside `:root` right **after** the `@import` in Jellyfin Custom CSS:
+Override any CSS custom property from [`glassmorphism/tokens.css`](./glassmorphism/tokens.css) (and `--jf-liquid-bg` / `--jf-liquid-bg-menu` from [`glassmorphism/liquid-glass.css`](./glassmorphism/liquid-glass.css) when using Liquid Glass) inside `:root` right **after** the `@import`:
 
 ```css
-@import 'https://cdn.jsdelivr.net/gh/alexyle/jellyfin-theme@main/glassmorphism/theme.css';
+@import 'https://cdn.jsdelivr.net/gh/alexyle/jellyfin-theme@main/glassmorphism/theme.min.css';
 
 :root {
   /* Accent & canvas (RGB triplets) */
