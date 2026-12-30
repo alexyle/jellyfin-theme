@@ -1,57 +1,189 @@
-.cardBox{
-    border-radius: var(--jf-card-borderRadius);
-    padding-bottom: .5em !important;
-    box-shadow: var(--jf-shadow-card);
-    border: 1px solid transparent;
-    background:
-    linear-gradient( var(--jf-palette-background-paper), var(--jf-palette-background-paper)) padding-box,
-    linear-gradient( var(--jf-border-gradient)) border-box;
-    transition: transform .2s cubic-bezier(0.4, 0, 1, 1);
+/* Glassmorphism cards */
+.card {
+  position: relative;
+  z-index: 0;
+  display: flex;
+  flex-direction: column;
+  contain: style !important;
+  overflow: visible !important;
+  transition: z-index 0s step-end var(--jf-duration-card);
 }
 
-
-.cardBox:hover{
-    transform: translateY(-5px);
+.card:hover,
+.card:focus-within {
+  z-index: 2;
+  transition: z-index 0s step-start 0s;
 }
 
-.cardImageContainer, .cardPadder, .cardOverlayContainer, .cardContent{
-    border-radius: 0;
-    border-top-right-radius: var(--jf-card-borderRadius);
-    border-top-left-radius: var(--jf-card-borderRadius);
+.card .cardBox,
+.card.show-animation .cardBox {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  height: auto;
+  margin: var(--jf-card-gap) !important;
+  border-radius: var(--jf-card-borderRadius);
+  padding-bottom: 0.4rem !important;
+  box-shadow: var(--jf-shadow-card);
+  border: 1px solid var(--jf-glass-border);
+  background-color: var(--jf-glass-surface-card);
+  background-image: none;
+  backdrop-filter: var(--jf-blur-sm);
+  -webkit-backdrop-filter: var(--jf-blur-sm);
+  transition: transform var(--jf-duration-card) var(--jf-ease-card),
+              box-shadow var(--jf-duration-card) var(--jf-ease-card),
+              background-color var(--jf-duration-card) ease,
+              border-color var(--jf-duration-card) ease !important;
 }
 
-.cardPadder{
-    box-shadow: 0 0 0 0;
+.card:hover .cardBox,
+.card .cardBox:hover,
+.card:focus-visible .cardBox {
+  transform: translateY(var(--jf-card-hover-lift));
+  box-shadow: var(--jf-shadow-card-hover);
+  background-color: var(--jf-glass-surface-card-hover);
+  border-color: var(--jf-glass-border-strong);
 }
 
-.cardText{
-    padding: .3em 1em;
+.cardImageContainer,
+.cardPadder,
+.cardOverlayContainer,
+.cardContent {
+  border-radius: var(--jf-card-borderRadius) var(--jf-card-borderRadius) 0 0;
 }
 
-.cardOverlayContainer{
-    background-color: transparent !important;
+.cardPadder {
+  box-shadow: none;
 }
 
-.cardOverlayContainer>.cardOverlayFab-primary {
-    background-color: var(--jf-palette-background-transparent);
-    backdrop-filter: var(--jf-blur-base);
-    -webkit-backdrop-filter: blur(16px) saturate(180%);
-    mask-image: radial-gradient(
-    ellipse 100% 100% at center,
-    black 30%,
-    transparent 100%
-    );
+.cardPadder-portrait > div.cardImageContainer {
+  border-radius: var(--jf-card-borderRadius) var(--jf-card-borderRadius) 0 0;
 }
 
+.detailImageContainer .card .cardBox {
+  padding: 0 !important;
+}
 
+.detailImageContainer .card:hover .cardBox,
+.detailImageContainer .card .cardBox:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+/* Card typography hierarchy & compact uniform row heights */
+.cardText {
+  padding: 0.15rem 0.6rem;
+  line-height: 1.25;
+}
+
+.itemsContainer .cardText-first {
+  margin-top: 0.25rem;
+  font-weight: 500;
+  color: var(--jf-text-primary);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  min-height: 1.25em;
+  overflow: hidden;
+  overflow-wrap: break-word;
+  text-overflow: ellipsis;
+  white-space: normal;
+}
+
+.itemsContainer .cardText-secondary {
+  font-size: 0.82em;
+  color: var(--jf-text-secondary);
+  min-height: 1.15em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.itemsContainer .cardText-secondary:empty {
+  display: none;
+}
+
+/* Home section spacing & headings */
+#indexPage {
+  padding-top: 0.75rem;
+}
+
+#indexPage .sectionTitle,
+.libraryPage .sectionTitle {
+  color: var(--jf-text-primary);
+  font-weight: 600;
+}
+
+.sectionTitleContainer {
+  position: relative;
+  z-index: 2;
+}
+
+.emby-scroller.scrollX {
+  padding-top: 0.9rem !important;
+  padding-bottom: 1.75rem !important;
+  margin-top: -0.35rem;
+  margin-bottom: -1.1rem;
+}
+
+/* Home CollectionFolder tiles: clean flat glass surface & centered icon */
+#indexPage .card[data-type="CollectionFolder"] .cardPadder-overflowBackdrop,
+.card.overflowBackdropCard .cardPadder-overflowBackdrop {
+  border-bottom-left-radius: 0 !important;
+  border-bottom-right-radius: 0 !important;
+}
+
+#indexPage .card[data-type="CollectionFolder"] .cardPadder-overflowBackdrop {
+  position: relative;
+  display: block;
+  background: var(--jf-glass-surface-card) !important;
+}
+
+#indexPage .card[data-type="CollectionFolder"] .cardImageIcon {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  opacity: 0.52;
+  font-size: 3rem;
+  color: rgba(255, 255, 255, 0.88);
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.4);
+}
+
+/* Hover overlay tint & crisp action buttons */
+.cardOverlayContainer {
+  background-color: transparent !important;
+  transition: opacity var(--jf-duration-card) ease,
+              background-color var(--jf-duration-card) ease !important;
+}
+
+.card:hover .cardOverlayContainer,
+.card:focus-within .cardOverlayContainer {
+  background-color: var(--jf-card-overlay-hover) !important;
+}
+
+.cardOverlayContainer > .cardOverlayFab-primary {
+  background-color: var(--jf-palette-background-transparent);
+  backdrop-filter: var(--jf-blur-base);
+  -webkit-backdrop-filter: var(--jf-blur-base);
+  border: 1px solid var(--jf-glass-border-strong);
+  box-shadow: var(--jf-shadow-control);
+}
+
+.cardOverlayButton-br {
+  right: 0.35rem;
+  bottom: 0.3rem;
+}
 
 .cardOverlayButton-br .cardOverlayButton {
-  transform: translateY(-14px);
+  transform: translateY(-10px);
 }
 
 .card:hover .cardOverlayButton-br .cardOverlayButton,
 .card:focus-within .cardOverlayButton-br .cardOverlayButton {
-  animation: overlayDrop 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: overlayDrop 0.38s var(--jf-ease-default) forwards;
 }
 
 .card:hover .cardOverlayButton-br .cardOverlayButton:nth-child(1),
@@ -61,98 +193,218 @@
 
 .card:hover .cardOverlayButton-br .cardOverlayButton:nth-child(2),
 .card:focus-within .cardOverlayButton-br .cardOverlayButton:nth-child(2) {
-  animation-delay: 0.08s;
+  animation-delay: 0.06s;
 }
 
 .card:hover .cardOverlayButton-br .cardOverlayButton:nth-child(3),
 .card:focus-within .cardOverlayButton-br .cardOverlayButton:nth-child(3) {
-  animation-delay: 0.16s;
+  animation-delay: 0.12s;
 }
 
 @keyframes overlayDrop {
   from {
-    transform: translateY(-14px);
+    transform: translateY(-10px);
   }
   to {
     transform: translateY(0);
   }
 }
 
-
-
-.itemsContainer{
-    column-gap: var(--jf-columnGaps-itemContainer);
-    margin-left: 0;
-    padding-inline: 1.4dvw;
+/* Indicators (folder icons & count badges legible over bright covers) */
+.cardIndicators {
+  top: 0.45rem;
+  right: 0.45rem;
+  gap: 0.3rem;
 }
 
-.indicator{
-    background-color: var(--jf-palette-background-transparent);
-    backdrop-filter: var(--jf-blur-base);
-    -webkit-backdrop-filter: blur(16px) saturate(180%);
-    color: #fff;
+.indicator {
+  background-color: var(--jf-card-indicator-bg) !important;
+  backdrop-filter: var(--jf-blur-sm);
+  -webkit-backdrop-filter: var(--jf-blur-sm);
+  border: 1px solid var(--jf-glass-border);
+  color: var(--jf-text-on-accent);
+  padding: 0 0.45em;
+  min-width: 1.65em;
+  box-shadow: 0 2px 8px rgba(var(--jf-prim-shadow), 0.35);
 }
 
-.innerCardFooterClear{
-    bottom: 1em;
-    right: 1em;
-    left: 1em;
+/* Progress bar (blur track only, not nested foreground) */
+.innerCardFooterClear {
+  bottom: 0.85em;
+  right: 0.85em;
+  left: 0.85em;
 }
 
-.itemProgressBar, .itemProgressBarForeground {
-    height: 1em;
-    border-radius: 999px;
-    backdrop-filter: var(--jf-blur-base);
-    -webkit-backdrop-filter: blur(16px) saturate(180%);
+.itemProgressBar {
+  height: var(--jf-card-progress-height);
+  border-radius: var(--jf-radius-pill);
+  background-color: var(--jf-card-progress-bg);
+  backdrop-filter: var(--jf-blur-sm);
+  -webkit-backdrop-filter: var(--jf-blur-sm);
+  border: 1px solid var(--jf-glass-border-subtle);
+  overflow: hidden;
 }
 
-.itemProgressBar{
-    background-color: var(--jf-palette-background-transparent);
-
+.itemProgressBarForeground {
+  height: 100%;
+  border-radius: var(--jf-radius-pill);
+  background-color: var(--jf-palette-primary-main);
 }
 
-.itemProgressBarForeground{
-    background-color: var(--jf-palette-primary-main-transparent);
+/* Items container */
+.itemsContainer {
+  column-gap: var(--jf-columnGaps-itemContainer);
+  margin-left: 0;
+  padding-inline: 1.4dvw;
+  min-width: 0;
+  max-width: 100%;
 }
 
-.detailImageContainer .card .cardBox{
+.itemsContainer.vertical-wrap {
+  padding-top: 0.9rem !important;
+  padding-bottom: 1.5rem !important;
+  align-items: stretch;
+}
+
+.itemsContainer.vertical-list {
+  padding-top: 0.75rem !important;
+}
+
+/* Reserve horizontal gutter only when alphaPicker is actually present */
+.page:has(.alphaPicker-fixed-right) .itemsContainer.vertical-wrap,
+.page:has(.alphaPicker-fixed-right) .itemsContainer.vertical-list,
+#reactRoot:has(.alphaPicker-fixed-right) .libraryPage:not(.hide) .itemsContainer.vertical-wrap,
+#reactRoot:has(.alphaPicker-fixed-right) .libraryPage:not(.hide) .itemsContainer.vertical-list {
+  padding-right: 3.35rem !important;
+}
+
+/* Vertical lists & album track rows */
+.itemsContainer.vertical-list .listItem {
+  margin-block: 0.22rem;
+  border: 1px solid var(--jf-glass-border-subtle);
+  border-radius: var(--jf-radius-sm);
+  background-color: var(--jf-glass-surface-list);
+  background-image: none;
+  backdrop-filter: var(--jf-blur-sm);
+  -webkit-backdrop-filter: var(--jf-blur-sm);
+  box-shadow: var(--jf-shadow-control);
+  transition: background-color var(--jf-duration-base) ease,
+              border-color var(--jf-duration-base) ease,
+              box-shadow var(--jf-duration-base) ease;
+}
+
+.itemsContainer.vertical-list .listItem:hover,
+.itemsContainer.vertical-list .listItem:focus-within {
+  border-color: var(--jf-glass-border-strong);
+  background-color: var(--jf-glass-surface-list-hover);
+  box-shadow: var(--jf-shadow-card);
+}
+
+.itemsContainer.vertical-list .listItemImage {
+  border-radius: var(--jf-radius-xs);
+}
+
+.itemsContainer.vertical-list .listItemBodyText {
+  color: var(--jf-text-primary);
+}
+
+.itemsContainer.vertical-list .listItemBodyText.secondary {
+  color: var(--jf-text-secondary);
+}
+
+/* Keep track durations visible on tablet */
+@media (min-width: 600px) {
+  #listChildrenCollapsible .listItem .secondary.listItemMediaInfo,
+  #listChildrenCollapsible .listItem .listItemMediaInfo {
+    display: flex !important;
+  }
+}
+
+/* Preferences menu list items (no translateX clipping) */
+.userPreferencesPage .readOnlyContent .listItem-border {
+  display: flex;
+  align-items: center;
+  min-height: 3.65rem;
+  margin-block: 0.5rem !important;
+  padding-inline: 0.9rem;
+  border: 1px solid var(--jf-glass-border-subtle) !important;
+  border-radius: var(--jf-radius-sm);
+  background-color: var(--jf-glass-surface-list);
+  background-image: none;
+  backdrop-filter: var(--jf-blur-sm);
+  -webkit-backdrop-filter: var(--jf-blur-sm);
+  box-shadow: var(--jf-shadow-control);
+  transition: background-color var(--jf-duration-fast) ease,
+              border-color var(--jf-duration-fast) ease;
+}
+
+.userPreferencesPage .readOnlyContent .listItem-border:hover,
+.userPreferencesPage .readOnlyContent .listItem-border:focus-visible {
+  border-color: rgba(var(--jf-prim-primary-main), 0.42) !important;
+  background-color: var(--jf-glass-surface-list-hover);
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .card:hover .cardBox,
+  .card .cardBox:hover {
+    transform: none;
+  }
+}
+
+@media (max-width: 599px) {
+  .itemsContainer {
+    padding-inline: 0.75rem;
+    column-gap: 0.5rem;
+  }
+
+  /* Clean 2-column grid filling available width (zero dead right gutter) */
+  .itemsContainer.vertical-wrap {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: var(--jf-card-gap-mobile) !important;
+    padding-inline: 0.75rem !important;
+    align-items: stretch;
+  }
+
+  .itemsContainer.vertical-wrap .card {
+    width: 100% !important;
+    max-width: none !important;
+    flex: none !important;
+    margin: 0 !important;
     padding: 0 !important;
+  }
+
+  .itemsContainer.vertical-wrap .cardBox {
+    margin: 0 !important;
+    border-radius: var(--jf-radius-md);
+  }
+
+  .itemsContainer.vertical-wrap .cardImageContainer,
+  .itemsContainer.vertical-wrap .cardPadder,
+  .itemsContainer.vertical-wrap .cardOverlayContainer,
+  .itemsContainer.vertical-wrap .cardContent,
+  .itemsContainer.vertical-wrap .cardPadder-portrait > div.cardImageContainer {
+    border-radius: var(--jf-radius-md) var(--jf-radius-md) 0 0;
+  }
+
+  .page:has(.alphaPicker-fixed-right) .itemsContainer.vertical-wrap,
+  .page:has(.alphaPicker-fixed-right) .itemsContainer.vertical-list,
+  #reactRoot:has(.alphaPicker-fixed-right) .libraryPage:not(.hide) .itemsContainer.vertical-wrap,
+  #reactRoot:has(.alphaPicker-fixed-right) .libraryPage:not(.hide) .itemsContainer.vertical-list {
+    padding-right: 3.6rem !important;
+  }
+
+  .cardText {
+    padding: 0.25rem 0.55rem;
+  }
+
+  .innerCardFooterClear {
+    bottom: 0.5rem;
+    right: 0.5rem;
+    left: 0.5rem;
+  }
+
+  .itemProgressBar {
+    height: 0.42rem;
+  }
 }
-
-.detailImageContainer .card .cardBox:hover{
-    transform: translateY(0);
-}
-
-.cardPadder-portrait > div.cardImageContainer{
-    border-radius: var(--jf-card-borderRadius);
-}
-
-.card{
-    overflow: clip;
-    overflow-clip-margin: 20px;
-}
-
-
-
-
-
-
-.homeLibraryButton{
-    border-radius: var(--jf-card-borderRadius);
-    box-shadow: var(--jf-shadow-card);
-    border: 1px solid transparent;
-    background:
-    linear-gradient( var(--jf-palette-background-paper), var(--jf-palette-background-paper)) padding-box,
-    linear-gradient( var(--jf-border-gradient)) border-box;
-    transition: transform .2s cubic-bezier(0.4, 0, 1, 1), background .2s cubic-bezier(0.4, 0, 1, 1);
-}
-
-
-
-.homeLibraryButton:hover{
-    background:
-    linear-gradient( var(--jf-palette-background-paper), var(--jf-palette-background-paper)) padding-box,
-    linear-gradient( var(--jf-border-gradient)) border-box;
-    transform: translateY(-5px);
-}
-

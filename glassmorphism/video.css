@@ -1,0 +1,509 @@
+/* Spacious Single-Layer Glassmorphism Video Player Bottom Dock
+   (Native Jellyfin top bar left untouched by design) */
+
+/* Hide music footer while video player OSD is active & respect .hide */
+body:has(.videoOsdBottom:not(.hide)) .appfooter {
+  display: none !important;
+}
+
+.videoOsdBottom.hide,
+.videoOsdBottom .hide {
+  display: none !important;
+}
+
+.videoOsdBottom.videoOsdBottom-hidden {
+  opacity: 0 !important;
+  transform: translateY(10px);
+  pointer-events: none !important;
+}
+
+/* Prevent ancestor backdrop roots from blocking backdrop-filter over <video> */
+.mainAnimatedPage:has(.videoOsdBottom) {
+  will-change: auto !important;
+  contain: none !important;
+}
+
+/* Outer wrapper: strictly transparent, zero overlapping background */
+.videoOsdBottom {
+  will-change: auto !important;
+  background: none !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 var(--jf-osd-inset-x) max(var(--jf-osd-inset-bottom), env(safe-area-inset-bottom)) !important;
+  pointer-events: none;
+  transition: opacity var(--jf-duration-base) ease,
+              transform var(--jf-duration-base) var(--jf-ease-default);
+}
+
+.videoOsdBottom::before,
+.videoOsdBottom::after {
+  display: none !important;
+}
+
+/* Keep inner wrappers transparent so ONLY .osdControls renders one glass pane */
+.videoOsdBottom .osdMainTextContainer,
+.videoOsdBottom .osdTextContainer,
+.videoOsdBottom .osdTimeText,
+.videoOsdBottom .endsAtText,
+.videoOsdBottom .volumeButtons,
+.videoOsdBottom .buttons {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Spacious full-width frosted glass bottom dock */
+.videoOsdBottom .osdControls {
+  width: 100%;
+  max-width: var(--jf-osd-max-width);
+  margin: 0 auto !important;
+  padding: 1.15rem 1.75rem 1rem !important;
+  border-radius: var(--jf-osd-radius);
+  background-color: var(--jf-osd-surface) !important;
+  background-image: none !important;
+  backdrop-filter: var(--jf-osd-blur);
+  -webkit-backdrop-filter: var(--jf-osd-blur);
+  border: 1px solid var(--jf-osd-border);
+  box-shadow: var(--jf-osd-highlight), var(--jf-shadow-floating);
+  text-shadow: 0 1px 3px rgba(var(--jf-prim-shadow), 0.45);
+  pointer-events: auto;
+}
+
+.videoOsdBottom .osdMainTextContainer {
+  margin-bottom: 0.45rem;
+  padding-left: 0;
+}
+
+.videoOsdBottom .osdMainTextContainer:has(.osdTitle:empty):not(:has(.osdMediaStatus:not(.hide))) {
+  display: none;
+}
+
+/* Generous cinema scrubber & tabular timecodes */
+.videoOsdBottom .osdControls > .flex.align-items-center {
+  gap: 0.9rem;
+  margin-bottom: 0.8rem;
+}
+
+.videoOsdBottom .startTimeText,
+.videoOsdBottom .endTimeText {
+  margin: 0 !important;
+  padding: 0 !important;
+  min-width: 4rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  color: var(--jf-text-primary);
+  white-space: nowrap;
+}
+
+.videoOsdBottom .startTimeText {
+  justify-content: flex-start;
+}
+
+.videoOsdBottom .endTimeText {
+  justify-content: flex-end;
+  color: rgba(var(--jf-prim-ink), 0.82);
+}
+
+.videoOsdBottom .mdl-slider-container {
+  height: 1.75rem;
+  align-items: center;
+}
+
+.videoOsdBottom .mdl-slider {
+  height: 100%;
+  margin: 0;
+}
+
+.videoOsdBottom .mdl-slider-background-flex {
+  height: var(--jf-osd-track-height) !important;
+  margin-top: calc(var(--jf-osd-track-height) / -2) !important;
+  border-radius: var(--jf-radius-pill) !important;
+  background: var(--jf-osd-track-bg) !important;
+  overflow: hidden;
+  transition: height var(--jf-duration-fast) ease,
+              margin-top var(--jf-duration-fast) ease;
+}
+
+
+
+.videoOsdBottom .mdl-slider-background-upper {
+  background: var(--jf-osd-track-buffered) !important;
+  border-radius: var(--jf-radius-pill);
+}
+
+.videoOsdBottom .mdl-slider-background-lower {
+  background-color: var(--jf-palette-primary-main) !important;
+  border-radius: var(--jf-radius-pill);
+  box-shadow: 0 0 10px rgba(var(--jf-prim-primary-main), 0.55);
+}
+
+.videoOsdBottom .osdPositionSlider::-webkit-slider-thumb {
+  width: 1.05rem !important;
+  height: 1.05rem !important;
+  border-radius: 50% !important;
+  background: var(--jf-text-on-accent) !important;
+  border: 2px solid var(--jf-palette-primary-main) !important;
+  box-shadow: 0 2px 10px rgba(var(--jf-prim-shadow), 0.55) !important;
+  transition: transform var(--jf-duration-fast) var(--jf-ease-default),
+              box-shadow var(--jf-duration-fast) ease !important;
+}
+
+.videoOsdBottom .osdPositionSlider:hover::-webkit-slider-thumb,
+.videoOsdBottom .osdPositionSlider:focus::-webkit-slider-thumb {
+  transform: scale(1.22);
+  box-shadow: 0 0 0 5px rgba(var(--jf-prim-primary-main), 0.3),
+              0 2px 10px rgba(var(--jf-prim-shadow), 0.55) !important;
+}
+
+.videoOsdBottom .osdPositionSlider::-moz-range-thumb {
+  width: 1.05rem !important;
+  height: 1.05rem !important;
+  border-radius: 50% !important;
+  background: var(--jf-text-on-accent) !important;
+  border: 2px solid var(--jf-palette-primary-main) !important;
+  box-shadow: 0 2px 10px rgba(var(--jf-prim-shadow), 0.55) !important;
+  transition: transform var(--jf-duration-fast) var(--jf-ease-default),
+              box-shadow var(--jf-duration-fast) ease !important;
+}
+
+.videoOsdBottom .osdPositionSlider:hover::-moz-range-thumb,
+.videoOsdBottom .osdPositionSlider:focus::-moz-range-thumb {
+  transform: scale(1.22);
+  box-shadow: 0 0 0 5px rgba(var(--jf-prim-primary-main), 0.3),
+              0 2px 10px rgba(var(--jf-prim-shadow), 0.55) !important;
+}
+
+/* Chapter markers */
+.videoOsdBottom .sliderMarker {
+  height: 0.6rem !important;
+  width: 2px !important;
+  border-radius: var(--jf-radius-pill);
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+}
+
+.videoOsdBottom .sliderMarker.unwatched {
+  background-color: rgba(var(--jf-prim-ink), 0.48) !important;
+}
+
+.videoOsdBottom .sliderMarker.watched {
+  background-color: rgba(var(--jf-prim-ink), 0.9) !important;
+}
+
+/* Seek preview tooltip matching true frosted glass */
+.videoOsdBottom .sliderBubble {
+  background-color: var(--jf-osd-surface) !important;
+  backdrop-filter: var(--jf-osd-blur);
+  -webkit-backdrop-filter: var(--jf-osd-blur);
+  border: 1px solid var(--jf-osd-border) !important;
+  border-radius: var(--jf-radius-sm) !important;
+  box-shadow: var(--jf-osd-highlight), var(--jf-shadow-floating) !important;
+  overflow: hidden;
+  padding: 0.15rem;
+}
+
+.videoOsdBottom .sliderBubbleText {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.3rem 0.65rem !important;
+}
+
+/* Spacious controls row */
+.videoOsdBottom .buttons.focuscontainer-x {
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: nowrap !important;
+  gap: 0.35rem;
+  padding: 0 !important;
+}
+
+.videoOsdBottom .buttons > div:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.videoOsdBottom .paper-icon-button-light:not(.hide) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0 !important;
+  margin: 0 !important;
+  border-radius: 50% !important;
+  border: 1px solid transparent;
+  background: transparent !important;
+  color: var(--jf-text-primary);
+  transition: background-color var(--jf-duration-fast) ease,
+              border-color var(--jf-duration-fast) ease,
+              transform var(--jf-duration-fast) var(--jf-ease-default),
+              box-shadow var(--jf-duration-fast) ease;
+}
+
+.videoOsdBottom .paper-icon-button-light:not(.hide):hover,
+.videoOsdBottom .paper-icon-button-light:not(.hide):focus-visible {
+  background-color: rgba(var(--jf-prim-ink), 0.16) !important;
+  border-color: var(--jf-osd-border) !important;
+  box-shadow: inset 0 1px 0 rgba(var(--jf-prim-ink), 0.28);
+  color: var(--jf-text-on-accent) !important;
+  transform: translateY(-1px);
+}
+
+.videoOsdBottom .paper-icon-button-light:not(.hide):active {
+  transform: scale(0.94);
+}
+
+.videoOsdBottom .paper-icon-button-light .material-icons {
+  font-size: 1.5rem !important;
+  line-height: 1;
+}
+
+/* Hero Play / Pause circular button */
+.videoOsdBottom .btnPause:not(.hide) {
+  width: 3.25rem !important;
+  height: 3.25rem !important;
+  min-width: 3.25rem !important;
+  min-height: 3.25rem !important;
+  margin-inline: 0.35rem !important;
+  background-color: var(--jf-play-btn-bg) !important;
+  border: 1px solid var(--jf-play-btn-border) !important;
+  color: var(--jf-play-btn-color) !important;
+  box-shadow: 0 6px 20px rgba(var(--jf-prim-shadow), 0.35) !important;
+  text-shadow: none;
+}
+
+.videoOsdBottom .btnPause:not(.hide) .material-icons {
+  font-size: 1.85rem !important;
+  color: var(--jf-play-btn-color) !important;
+}
+
+.videoOsdBottom .btnPause:not(.hide):hover,
+.videoOsdBottom .btnPause:not(.hide):focus-visible {
+  background-color: var(--jf-play-btn-bg-hover) !important;
+  border-color: var(--jf-play-btn-border) !important;
+  color: var(--jf-play-btn-color) !important;
+  transform: scale(1.06) !important;
+  box-shadow: 0 8px 24px rgba(var(--jf-prim-shadow), 0.42) !important;
+}
+
+/* Clean "Ends at" text (zero nested pill/box) */
+.videoOsdBottom .osdTimeText {
+  margin-left: 0.85rem !important;
+  margin-right: auto !important;
+}
+
+.videoOsdBottom .endsAtText {
+  font-size: 0.86rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: rgba(var(--jf-prim-ink), 0.82);
+  white-space: nowrap;
+}
+
+.videoOsdBottom .endsAtText:empty {
+  display: none;
+}
+
+/* Clean inline volume group (zero nested pill/box) */
+.videoOsdBottom .volumeButtons {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-inline: 0.25rem;
+}
+
+.videoOsdBottom .osdVolumeSliderContainer {
+  width: 7rem !important;
+  flex-grow: 0 !important;
+}
+
+.videoOsdBottom .osdVolumeSliderContainer .mdl-slider-background-flex {
+  height: 0.3rem !important;
+  margin-top: -0.15rem !important;
+}
+
+.videoOsdBottom .osdVolumeSliderContainer:hover .mdl-slider-background-flex {
+  height: 0.38rem !important;
+  margin-top: -0.19rem !important;
+}
+
+.videoOsdBottom .osdVolumeSlider::-webkit-slider-thumb {
+  width: 0.82rem !important;
+  height: 0.82rem !important;
+  border-radius: 50% !important;
+  background: var(--jf-text-on-accent) !important;
+  border: 2px solid var(--jf-palette-primary-main) !important;
+  box-shadow: 0 2px 6px rgba(var(--jf-prim-shadow), 0.45) !important;
+}
+
+.videoOsdBottom .osdVolumeSlider::-moz-range-thumb {
+  width: 0.82rem !important;
+  height: 0.82rem !important;
+  border-radius: 50% !important;
+  background: var(--jf-text-on-accent) !important;
+  border: 2px solid var(--jf-palette-primary-main) !important;
+  box-shadow: 0 2px 6px rgba(var(--jf-prim-shadow), 0.45) !important;
+}
+
+/* Auxiliary video overlays matching true frosted glassmorphism */
+.skip-button {
+  border-radius: var(--jf-radius-pill) !important;
+  background-color: var(--jf-osd-surface) !important;
+  backdrop-filter: var(--jf-osd-blur);
+  -webkit-backdrop-filter: var(--jf-osd-blur);
+  border: 1px solid var(--jf-osd-border) !important;
+  color: var(--jf-text-primary) !important;
+  box-shadow: var(--jf-osd-highlight), var(--jf-shadow-floating) !important;
+  transition: background-color var(--jf-duration-fast) ease,
+              transform var(--jf-duration-fast) var(--jf-ease-default),
+              opacity var(--jf-duration-fast) ease !important;
+}
+
+.skip-button:hover,
+.skip-button:focus-visible {
+  background-color: rgba(var(--jf-prim-ink), 0.2) !important;
+  transform: translateY(-1px);
+}
+
+.iconOsd {
+  border-radius: var(--jf-radius-lg) !important;
+  background-color: var(--jf-osd-surface) !important;
+  backdrop-filter: var(--jf-osd-blur) !important;
+  -webkit-backdrop-filter: var(--jf-osd-blur) !important;
+  border: 1px solid var(--jf-osd-border) !important;
+  box-shadow: var(--jf-osd-highlight), var(--jf-shadow-floating) !important;
+}
+
+.iconOsdProgressOuter {
+  background: var(--jf-osd-track-bg) !important;
+  border-radius: var(--jf-radius-pill) !important;
+  overflow: hidden;
+}
+
+.iconOsdProgressInner {
+  background: var(--jf-palette-primary-main) !important;
+  border-radius: var(--jf-radius-pill) !important;
+}
+
+.upNextDialog,
+.playerStats {
+  background-color: var(--jf-osd-surface) !important;
+  backdrop-filter: var(--jf-osd-blur);
+  -webkit-backdrop-filter: var(--jf-osd-blur);
+  border: 1px solid var(--jf-osd-border) !important;
+  border-radius: var(--jf-radius-lg) !important;
+  box-shadow: var(--jf-osd-highlight), var(--jf-shadow-floating) !important;
+}
+
+/* Responsive bottom dock breakpoints */
+@media (max-width: 899px) {
+  .videoOsdBottom .osdControls {
+    padding: 0.95rem 1.25rem 0.85rem !important;
+  }
+
+  .videoOsdBottom .osdVolumeSliderContainer {
+    width: 5.25rem !important;
+  }
+}
+
+@media (max-width: 760px) {
+  .videoOsdBottom .osdTimeText {
+    display: none !important;
+  }
+}
+
+@media (max-width: 599px) {
+  .videoOsdBottom {
+    padding: 0 0.6rem max(0.75rem, env(safe-area-inset-bottom)) !important;
+  }
+
+  .videoOsdBottom .osdControls {
+    border-radius: var(--jf-radius-lg);
+    padding: 0.8rem 0.85rem 0.7rem !important;
+  }
+
+  .videoOsdBottom .osdControls > .flex.align-items-center {
+    gap: 0.55rem;
+    margin-bottom: 0.55rem;
+  }
+
+  .videoOsdBottom .startTimeText,
+  .videoOsdBottom .endTimeText {
+    min-width: 3.1rem;
+    font-size: 0.8rem;
+  }
+
+  .videoOsdBottom .buttons.focuscontainer-x {
+    justify-content: space-between;
+    gap: 0.1rem;
+  }
+
+  .videoOsdBottom .buttons > div:first-child {
+    gap: 0.05rem;
+  }
+
+  .videoOsdBottom .paper-icon-button-light:not(.hide) {
+    width: 2.25rem;
+    height: 2.25rem;
+    min-width: 2.25rem;
+    min-height: 2.25rem;
+  }
+
+  .videoOsdBottom .paper-icon-button-light .material-icons {
+    font-size: 1.28rem !important;
+  }
+
+  .videoOsdBottom .btnPause:not(.hide) {
+    width: 2.7rem !important;
+    height: 2.7rem !important;
+    min-width: 2.7rem !important;
+    min-height: 2.7rem !important;
+    margin-inline: 0.15rem !important;
+  }
+
+  .videoOsdBottom .btnPause:not(.hide) .material-icons {
+    font-size: 1.55rem !important;
+  }
+}
+
+@media (max-width: 399px) {
+  .videoOsdBottom .osdControls {
+    padding: 0.7rem 0.6rem 0.65rem !important;
+  }
+
+  .videoOsdBottom .paper-icon-button-light:not(.hide) {
+    width: 2rem;
+    height: 2rem;
+    min-width: 2rem;
+    min-height: 2rem;
+  }
+
+  .videoOsdBottom .paper-icon-button-light .material-icons {
+    font-size: 1.15rem !important;
+  }
+
+  .videoOsdBottom .btnPause:not(.hide) {
+    width: 2.45rem !important;
+    height: 2.45rem !important;
+    min-width: 2.45rem !important;
+    min-height: 2.45rem !important;
+    margin-inline: 0.1rem !important;
+  }
+
+  .videoOsdBottom .btnPause:not(.hide) .material-icons {
+    font-size: 1.4rem !important;
+  }
+}

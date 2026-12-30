@@ -1,21 +1,178 @@
-:root{
-    --jf-prim-background-default: 24, 24, 27;
-    --jf-prim-background-paper: 35, 35, 40;
-    --jf-prim-primary-main: 0, 164, 220;
+:root {
+  /* ==========================================================================
+     1. Color Primitives (RGB triplets — change one variable to recolor theme)
+     ========================================================================== */
+  --jf-prim-primary-main: 0, 164, 220;
+  --jf-prim-accent-violet: 124, 92, 255;
+  --jf-prim-canvas: 14, 15, 19;
+  --jf-prim-background-default: 24, 24, 27; /* preserved for compatibility */
+  --jf-prim-background-paper: 35, 35, 40;
+  --jf-prim-surface: 30, 32, 38;
+  --jf-prim-surface-hover: 48, 52, 64;
+  --jf-prim-surface-list-hover: 44, 48, 58;
+  --jf-prim-surface-elevated: 26, 28, 34;
+  --jf-prim-surface-header: 18, 19, 24;
+  --jf-prim-surface-drawer: 24, 26, 32;
+  --jf-prim-surface-sheet: 20, 22, 27;
+  --jf-prim-surface-top: 44, 48, 58; /* preserved for compatibility */
+  --jf-prim-surface-bottom: 20, 22, 28; /* preserved for compatibility */
+  --jf-prim-ink: 255, 255, 255;
+  --jf-prim-shadow: 0, 0, 0;
 
-    --jf-palette-background-default: rgb(var(--jf-prim-background-default));
-    --jf-palette-background-paper: rgb(var(--jf-prim-background-paper));
-    --jf-palette-background-transparent: rgba(var(--jf-prim-background-paper), 0.6);
-    --jf-palette-primary-main: rgb(var(--jf-prim-primary-main));
-    --jf-palette-primary-main-transparent: rgba(var(--jf-prim-primary-main), 0.6);
-    --jf-palette-secondary-main-transparent: rgba(var(--jf-prim-primary-main), 0.2);
-    --jf-radius-base: 1.2em;
-    --jf-blur-base: blur(16px) saturate(180%);
-    --jf-ease-default: cubic-bezier(0.16, 1, 0.3, 1);
-    --jf-columnGaps-itemContainer: 0dvw;
-    --jf-shadow-card: 5px 5px 10px 0px #00000036;
-    --jf-border-gradient: 45deg, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0.1) 41%, rgba(255, 255, 255, 0.1) 57%, rgba(255, 255, 255, 0.3) 100%;
+  /* ==========================================================================
+     2. Glass Opacity & Border Intensity Knobs
+     ========================================================================== */
+  --jf-glass-opacity-subtle: 0.055;
+  --jf-glass-opacity-hover: 0.095;
+  --jf-glass-opacity-active: 0.13;
+  --jf-glass-opacity-card: 0.72;
+  --jf-glass-opacity-card-hover: 0.86;
+  --jf-glass-opacity-list: 0.52;
+  --jf-glass-opacity-list-hover: 0.68;
+  --jf-glass-opacity-elevated: 0.86;
+  --jf-glass-opacity-header: 0.74;
+  --jf-glass-opacity-drawer: 0.86;
+  --jf-glass-opacity-sheet: 0.78;
+  --jf-glass-border-opacity-subtle: 0.08;
+  --jf-glass-border-opacity: 0.13;
+  --jf-glass-border-opacity-strong: 0.26;
+  --jf-glass-highlight-opacity: 0.11;
 
-    --jf-card-borderRadius: var(--jf-radius-base);
+  /* ==========================================================================
+     3. Blur & Saturation Knobs
+     ========================================================================== */
+  --jf-blur-amount-sm: 12px;
+  --jf-blur-amount-base: 16px;
+  --jf-blur-amount-lg: 22px;
+  --jf-blur-amount-sheet: 24px;
+  --jf-blur-amount-dim: 15px;
+  --jf-glass-saturation-sm: 140%;
+  --jf-glass-saturation-base: 175%;
+  --jf-glass-saturation-lg: 165%;
+  --jf-glass-saturation-sheet: 135%;
 
+  --jf-blur-sm: blur(var(--jf-blur-amount-sm)) saturate(var(--jf-glass-saturation-sm));
+  --jf-blur-base: blur(var(--jf-blur-amount-base)) saturate(var(--jf-glass-saturation-base));
+  --jf-blur-lg: blur(var(--jf-blur-amount-lg)) saturate(var(--jf-glass-saturation-lg));
+  --jf-blur-sheet: blur(var(--jf-blur-amount-sheet)) saturate(var(--jf-glass-saturation-sheet));
+  --jf-blur-dim: blur(var(--jf-blur-amount-dim)) saturate(70%) brightness(35%);
+
+  /* ==========================================================================
+     4. Derived Palette, Text, Glass Surfaces & Borders
+     ========================================================================== */
+  --jf-palette-background-default: rgb(var(--jf-prim-background-default));
+  --jf-palette-canvas: rgb(var(--jf-prim-canvas));
+  --jf-palette-background-paper: rgb(var(--jf-prim-background-paper));
+  --jf-palette-background-transparent: rgba(var(--jf-prim-background-paper), 0.62);
+  --jf-palette-primary-main: rgb(var(--jf-prim-primary-main));
+  --jf-palette-primary-main-transparent: rgba(var(--jf-prim-primary-main), 0.65);
+  --jf-palette-secondary-main-transparent: rgba(var(--jf-prim-primary-main), 0.18);
+
+  --jf-text-primary: rgba(var(--jf-prim-ink), 0.94);
+  --jf-text-secondary: rgba(var(--jf-prim-ink), 0.64);
+  --jf-text-muted: rgba(var(--jf-prim-ink), 0.48);
+  --jf-text-on-accent: #ffffff;
+
+  --jf-glass-bg-subtle: rgba(var(--jf-prim-ink), var(--jf-glass-opacity-subtle));
+  --jf-glass-bg-hover: rgba(var(--jf-prim-ink), var(--jf-glass-opacity-hover));
+  --jf-glass-bg-active: rgba(var(--jf-prim-ink), var(--jf-glass-opacity-active));
+  --jf-glass-surface-card: rgba(var(--jf-prim-surface), var(--jf-glass-opacity-card));
+  --jf-glass-surface-card-hover: rgba(var(--jf-prim-surface-hover), var(--jf-glass-opacity-card-hover));
+  --jf-glass-surface-list: rgba(var(--jf-prim-surface), var(--jf-glass-opacity-list));
+  --jf-glass-surface-list-hover: rgba(var(--jf-prim-surface-list-hover), var(--jf-glass-opacity-list-hover));
+  --jf-glass-surface-elevated: rgba(var(--jf-prim-surface-elevated), var(--jf-glass-opacity-elevated));
+  --jf-glass-surface-header: rgba(var(--jf-prim-surface-header), var(--jf-glass-opacity-header));
+  --jf-glass-surface-drawer: rgba(var(--jf-prim-surface-drawer), var(--jf-glass-opacity-drawer));
+  --jf-glass-surface-sheet: rgba(var(--jf-prim-surface-sheet), var(--jf-glass-opacity-sheet));
+
+  --jf-glass-border-subtle: rgba(var(--jf-prim-ink), var(--jf-glass-border-opacity-subtle));
+  --jf-glass-border: rgba(var(--jf-prim-ink), var(--jf-glass-border-opacity));
+  --jf-glass-border-strong: rgba(var(--jf-prim-ink), var(--jf-glass-border-opacity-strong));
+  --jf-glass-highlight-top: inset 0 1px 0 rgba(var(--jf-prim-ink), var(--jf-glass-highlight-opacity));
+  --jf-border-gradient: 145deg, rgba(var(--jf-prim-ink), 0.34) 0%, rgba(var(--jf-prim-ink), 0.08) 42%, rgba(var(--jf-prim-ink), 0.06) 62%, rgba(var(--jf-prim-ink), 0.24) 100%;
+  --jf-focus-border: rgba(var(--jf-prim-primary-main), 0.72);
+  --jf-focus-ring: 0 0 0 2px rgba(var(--jf-prim-primary-main), 0.24);
+
+  /* ==========================================================================
+     5. Radii, Shadows & Motion
+     ========================================================================== */
+  --jf-radius-xs: 0.45rem;
+  --jf-radius-sm: 0.75rem;
+  --jf-radius-md: 0.95rem;
+  --jf-radius-base: 1.15rem;
+  --jf-radius-lg: 1.25rem;
+  --jf-radius-pill: 999px;
+  --jf-card-borderRadius: var(--jf-radius-base);
+
+  --jf-shadow-card: 0 4px 14px rgba(var(--jf-prim-shadow), 0.28);
+  --jf-shadow-card-hover: 0 10px 24px rgba(var(--jf-prim-shadow), 0.48);
+  --jf-shadow-control: 0 4px 14px rgba(var(--jf-prim-shadow), 0.18);
+  --jf-shadow-header: 0 8px 26px rgba(var(--jf-prim-shadow), 0.28);
+  --jf-shadow-floating: 0 16px 40px rgba(var(--jf-prim-shadow), 0.48);
+  --jf-shadow-drawer: 0.8rem 0 2.5rem rgba(var(--jf-prim-shadow), 0.35);
+  --jf-shadow-accent: 0 6px 18px rgba(var(--jf-prim-primary-main), 0.25);
+
+  --jf-duration-fast: 180ms;
+  --jf-duration-base: 240ms;
+  --jf-duration-card: 320ms;
+  --jf-ease-default: cubic-bezier(0.16, 1, 0.3, 1);
+  --jf-ease-card: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* ==========================================================================
+     6. Component Customization Tokens
+     ========================================================================== */
+  /* Cards */
+  --jf-columnGaps-itemContainer: 0dvw;
+  --jf-card-gap: 0.45rem;
+  --jf-card-gap-mobile: 0.75rem;
+  --jf-card-hover-lift: -4px;
+  --jf-card-overlay-hover: rgba(var(--jf-prim-shadow), 0.38);
+  --jf-card-indicator-bg: rgba(var(--jf-prim-canvas), 0.76);
+  --jf-card-progress-bg: rgba(var(--jf-prim-canvas), 0.65);
+  --jf-card-progress-height: 1rem;
+
+  /* Detail Buttons & Backdrop */
+  --jf-play-btn-bg: rgba(var(--jf-prim-ink), 0.92);
+  --jf-play-btn-bg-hover: rgb(var(--jf-prim-ink));
+  --jf-play-btn-color: #111318;
+  --jf-play-btn-border: rgba(var(--jf-prim-ink), 0.95);
+  --jf-detail-btn-size: 2.75rem;
+  --jf-detail-btn-size-mobile: 2.5rem;
+  --jf-backdrop-mobile-opacity: 0.42;
+  --jf-backdrop-mobile-blur: 0.45rem;
+  --jf-backdrop-kenburns-duration: 30s;
+
+  /* AlphaPicker */
+  --jf-alphapicker-width: 2.5rem;
+  --jf-alphapicker-width-mobile: 2.75rem;
+  --jf-alphapicker-font-size: 0.88rem;
+  --jf-alphapicker-font-size-mobile: 0.9rem;
+
+  /* Music Player */
+  --jf-music-bar-inset-x: 1.25rem;
+  --jf-music-bar-inset-bottom: 1rem;
+  --jf-music-bar-inset-x-mobile: 0.6rem;
+  --jf-music-bar-inset-bottom-mobile: 0.85rem;
+  --jf-music-disc-size: 2.9rem;
+  --jf-music-disc-size-mobile: 2.5rem;
+  --jf-music-disc-spin-duration: 6s;
+  --jf-music-disc-hole-size: 19%;
+
+  /* OSD & Scrollbars */
+  --jf-osd-surface: rgba(24, 28, 38, 0.36);
+  --jf-osd-bottom-bg: var(--jf-osd-surface);
+  --jf-osd-blur: blur(28px) saturate(190%) brightness(1.12);
+  --jf-osd-border: rgba(var(--jf-prim-ink), 0.28);
+  --jf-osd-highlight: inset 0 1px 1px rgba(var(--jf-prim-ink), 0.35),
+                      inset 0 -1px 1px rgba(var(--jf-prim-ink), 0.08);
+  --jf-osd-max-width: 110rem;
+  --jf-osd-radius: 1.5rem;
+  --jf-osd-inset-x: clamp(1rem, 2.2vw, 2.25rem);
+  --jf-osd-inset-bottom: clamp(1rem, 2vh, 1.5rem);
+  --jf-osd-track-bg: rgba(var(--jf-prim-ink), 0.22);
+  --jf-osd-track-buffered: rgba(var(--jf-prim-ink), 0.38);
+  --jf-osd-track-height: 0.44rem;
+  --jf-scrollbar-width: 6px;
+  --jf-scrollbar-thumb: rgba(var(--jf-prim-ink), 0.26);
+  --jf-scrollbar-thumb-hover: rgba(var(--jf-prim-ink), 0.38);
 }

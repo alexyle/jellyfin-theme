@@ -1,175 +1,647 @@
-.detailImageContainer{
-    display: none;
+/* Hide default poster on non-album, non-person detail views */
+.detailImageContainer {
+  display: none;
 }
 
-/* Jellyfin marks album covers with the album icon inside itemDetailPage. */
-.itemDetailPage:has(.detailImageContainer .cardImageIcon.album) #itemBackdrop {
-    height: 0 !important;
-    min-height: 0 !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    overflow: hidden !important;
-    background: transparent !important;
+/* Actor / Person detail page: collapse empty backdrop and display portrait cleanly */
+.itemDetailPage:has(.detailImageContainer .cardImageIcon.person) #itemBackdrop {
+  height: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  background: transparent !important;
 }
 
-.itemDetailPage:has(.detailImageContainer .cardImageIcon.album) .detailImageContainer:not(.hide-desktop):not(.hide-tv) {
-    position: absolute;
-    display: block !important;
-    width: 30dvw;
-    height: 30dvw !important;
-    left: 4dvw;
-    top: 4dvh;
-    z-index: 2;
-    border-radius: 1.25rem !important;
-    overflow: hidden;
-    clip-path: inset(0 round 1.25rem);
+.itemDetailPage:has(.detailImageContainer .cardImageIcon.person) .detailImageContainer:not(.hide-desktop):not(.hide-tv) {
+  position: relative !important;
+  inset: auto !important;
+  display: block !important;
+  width: clamp(10.5rem, 16dvw, 14.5rem) !important;
+  aspect-ratio: 2 / 3;
+  height: auto !important;
+  margin: 4.5rem 0 1.25rem 5dvw !important;
+  z-index: 2;
+  border-radius: var(--jf-radius-lg) !important;
+  overflow: hidden;
+  border: 1px solid var(--jf-glass-border);
+  box-shadow: var(--jf-shadow-floating);
 }
 
-.itemDetailPage:has(.detailImageContainer .cardImageIcon.album) .detailImageContainer .card.squareCard,
-.itemDetailPage:has(.detailImageContainer .cardImageIcon.album) .detailImageContainer .cardBox,
-.itemDetailPage:has(.detailImageContainer .cardImageIcon.album) .detailImageContainer .cardScalable,
-.itemDetailPage:has(.detailImageContainer .cardImageIcon.album) .detailImageContainer .cardImageContainer.coveredImage {
-    border-radius: 1.25rem !important;
-    overflow: hidden !important;
-    clip-path: inset(0 round 1.25rem);
+.itemDetailPage:has(.detailImageContainer .cardImageIcon.person) .detailImageContainer.hide-desktop {
+  display: none !important;
 }
 
-.itemDetailPage:has(.detailImageContainer .cardImageIcon.album) .detailImageContainer .card.squareCard {
-    top: 0 !important;
-    margin: 0 !important;
+.itemDetailPage:has(.detailImageContainer .cardImageIcon.person) .detailImageContainer .card.portraitCard,
+.itemDetailPage:has(.detailImageContainer .cardImageIcon.person) .detailImageContainer .cardBox,
+.itemDetailPage:has(.detailImageContainer .cardImageIcon.person) .detailImageContainer .cardScalable,
+.itemDetailPage:has(.detailImageContainer .cardImageIcon.person) .detailImageContainer .cardPadder {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  top: 0 !important;
+  position: relative !important;
+  transform: none !important;
+  border-radius: inherit !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  overflow: hidden !important;
 }
 
-.itemDetailPage:has(.detailImageContainer .cardImageIcon.album) .detailLogo {
-    display: none !important;
+.itemDetailPage:has(.detailImageContainer .cardImageIcon.person) .detailImageContainer .cardImageContainer.coveredImage {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+  border-radius: inherit !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  overflow: hidden !important;
 }
 
-.itemDetailPage:has(.detailImageContainer .cardImageIcon.album) .detailRibbon {
-    position: absolute;
-    left: 7dvw;
-    top: calc(10dvh + min(30dvw, 28rem) + 1rem);
-    width: min(30dvw, 28rem);
-    box-sizing: border-box;
-    margin: 0 !important;
-    padding: 0 !important;
+.itemDetailPage:has(.detailImageContainer .cardImageIcon.person) .detailRibbon {
+  position: relative !important;
+  inset: auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+  width: auto !important;
+  margin: 0 0 1rem !important;
+  padding: 0 5dvw !important;
 }
 
-.itemDetailPage:has(.detailImageContainer .cardImageIcon.album) .detailPagePrimaryContent {
-    padding-left: 7dvw !important;
-    padding-right: 7dvw !important;
+.itemDetailPage:has(.detailImageContainer .cardImageIcon.person) .detailPagePrimaryContent {
+  margin-top: 0 !important;
+  padding: 0 5dvw 1.5rem !important;
 }
 
-.itemDetailPage:has(.detailImageContainer .cardImageIcon.album) .detailPagePrimaryContent .detailSection {
-    margin-top: calc(min(30dvw, 28rem) + 14rem) !important;
+.itemDetailPage:has(.detailImageContainer .cardImageIcon.person) .detailPagePrimaryContent .detailSection {
+  margin-top: 0 !important;
 }
 
-.withBackdrop{
-    background-color: transparent;
+/* Base canvas */
+html {
+  background-color: var(--jf-palette-canvas) !important;
 }
 
-.detailRibbon{
-    padding-left: 3%;
+.withBackdrop,
+.detailPageWrapperContainer {
+  background-color: transparent !important;
 }
 
 .detailLogo {
-    left: 9dvw;
+  left: 5dvw;
 }
 
-
-.detailRibbon{
-    padding-left: 7dvw !important;
-    background-color: transparent;
-    display: block;
-    
+/* Detail action ribbon */
+.itemDetailPage .detailRibbon {
+  padding-left: 5dvw !important;
+  padding-right: 5dvw !important;
+  background-color: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  height: auto !important;
 }
 
-.layout-desktop .detailPagePrimaryContent{
-    margin-top: 6dvh;
-    padding-left: 5dvw !important;
-    padding-right: 50dvw !important;
+.itemDetailPage .detailRibbon .mainDetailButtons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
 }
 
-
-.detailPageWrapperContainer{
-    background-color: transparent !important;
+.itemDetailPage .detailRibbon .detailButton.hide {
+  display: none !important;
 }
 
-.layout-desktop .backdropContainer{
-    position: absolute;
-    left: 30dvw;
+.itemDetailPage .detailRibbon .detailButton:not(.btnPlay):not(.btnResume) {
+  width: var(--jf-detail-btn-size);
+  height: var(--jf-detail-btn-size);
+  min-width: var(--jf-detail-btn-size);
+  min-height: var(--jf-detail-btn-size);
+  padding: 0 !important;
+  border: 1px solid var(--jf-glass-border);
+  border-radius: 50% !important;
+  background-color: var(--jf-glass-bg-subtle);
+  background-image: none;
+  backdrop-filter: var(--jf-blur-sm);
+  -webkit-backdrop-filter: var(--jf-blur-sm);
+  box-shadow: var(--jf-shadow-control);
+  transition: background-color var(--jf-duration-fast) ease,
+              border-color var(--jf-duration-fast) ease,
+              transform var(--jf-duration-fast) var(--jf-ease-default);
 }
 
+.itemDetailPage .detailRibbon .detailButton:not(.btnPlay):not(.btnResume):hover,
+.itemDetailPage .detailRibbon .detailButton:not(.btnPlay):not(.btnResume):focus-visible {
+  border-color: var(--jf-glass-border-strong);
+  background-color: var(--jf-glass-bg-active);
+  transform: translateY(-1px);
+}
 
-.layout-desktop .backgroundContainer {
-  background-image: linear-gradient(90deg, var(--jf-palette-background-default), rgba(24, 24, 24, 0) 60%),
-                    linear-gradient(360deg, var(--jf-palette-background-default), rgba(24, 24, 24, 0) 60%);
-  background-size: cover;
-  left: 30dvw;
+.itemDetailPage .detailRibbon .btnPlay:not(.hide),
+.itemDetailPage .detailRibbon .btnResume:not(.hide) {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  height: var(--jf-detail-btn-size);
+  min-height: var(--jf-detail-btn-size);
+  padding: 0 1.25rem 0 0.95rem !important;
+  margin: 0 0.4rem 0 0 !important;
+  border-radius: var(--jf-radius-pill) !important;
+  background-color: var(--jf-play-btn-bg) !important;
+  background-image: none !important;
+  border: 1px solid var(--jf-play-btn-border) !important;
+  color: var(--jf-play-btn-color) !important;
+  font-weight: 600;
+  box-shadow: var(--jf-shadow-control);
+  transition: transform var(--jf-duration-fast) var(--jf-ease-default),
+              background-color var(--jf-duration-fast) ease,
+              box-shadow var(--jf-duration-fast) ease;
+}
+
+.itemDetailPage .detailRibbon .btnPlay:not(.hide) .detailButton-content,
+.itemDetailPage .detailRibbon .btnResume:not(.hide) .detailButton-content {
+  display: inline-flex;
+  align-items: center;
+}
+
+.itemDetailPage .detailRibbon .btnPlay:not(.hide)::after,
+.itemDetailPage .detailRibbon .btnResume:not(.hide)::after {
+  content: attr(title);
+  font-size: 0.92rem;
+  line-height: 1;
+  margin-left: 0.15rem;
+}
+
+.itemDetailPage .detailRibbon .btnPlay:not(.hide):hover,
+.itemDetailPage .detailRibbon .btnResume:not(.hide):hover,
+.itemDetailPage .detailRibbon .btnPlay:not(.hide):focus-visible,
+.itemDetailPage .detailRibbon .btnResume:not(.hide):focus-visible {
+  background-color: var(--jf-play-btn-bg-hover) !important;
+  transform: translateX(10px);
+  box-shadow: 0 6px 20px rgba(var(--jf-prim-shadow), 0.32);
+}
+
+/* Desktop full-width primary content (prevents 55% empty void on Seasons/Tracklist) */
+.layout-desktop .detailPagePrimaryContent {
+  margin-top: 2.5dvh;
+  padding-left: 5dvw !important;
+  padding-right: 5dvw !important;
+}
+
+/* Constrain only hero prose/metadata on desktop non-album details */
+.layout-desktop .itemDetailPage:not(:has(.detailImageContainer .cardImageIcon.album)) .detailPagePrimaryContent .trackSelections,
+.layout-desktop .itemDetailPage:not(:has(.detailImageContainer .cardImageIcon.album)) .detailPagePrimaryContent .detailSectionContent,
+.layout-desktop .itemDetailPage:not(:has(.detailImageContainer .cardImageIcon.album)) .detailPagePrimaryContent .itemDetailsGroup {
+  max-width: min(46dvw, 44rem);
+}
+
+/* Album detail page — normal flow (no absolute positioning gaps or overlaps) */
+.itemDetailPage:has(.detailImageContainer .cardImageIcon.album) #itemBackdrop {
+  height: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  background: transparent !important;
+}
+
+.itemDetailPage:has(.detailImageContainer .cardImageIcon.album) .detailLogo {
+  display: none !important;
+}
+
+.itemDetailPage:has(.detailImageContainer .cardImageIcon.album) .detailImageContainer:not(.hide-desktop):not(.hide-tv) {
+  position: relative !important;
+  inset: auto !important;
+  display: block !important;
+  width: clamp(14rem, 22dvw, 19rem) !important;
+  height: clamp(14rem, 22dvw, 19rem) !important;
+  margin: 4.5rem 0 1.25rem 5dvw !important;
+  z-index: 2;
+  border-radius: var(--jf-radius-lg) !important;
+  overflow: hidden;
+  border: 1px solid var(--jf-glass-border);
+  box-shadow: var(--jf-shadow-floating);
+}
+
+/* Ensure album cover fills 100% of frame at ALL viewports */
+.itemDetailPage:has(.detailImageContainer .cardImageIcon.album) .detailImageContainer .card.squareCard,
+.itemDetailPage:has(.detailImageContainer .cardImageIcon.album) .detailImageContainer .cardBox,
+.itemDetailPage:has(.detailImageContainer .cardImageIcon.album) .detailImageContainer .cardScalable,
+.itemDetailPage:has(.detailImageContainer .cardImageIcon.album) .detailImageContainer .cardPadder,
+.itemDetailPage:has(.detailImageContainer .cardImageIcon.album) .detailImageContainer .cardImageContainer.coveredImage {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  top: 0 !important;
+  border-radius: inherit !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  overflow: hidden !important;
+}
+
+.itemDetailPage:has(.detailImageContainer .cardImageIcon.album) .detailImageContainer .card.squareCard {
+  flex: 0 0 100% !important;
+  left: 0 !important;
+  right: 0 !important;
+  position: relative !important;
+  transform: none !important;
+}
+
+.itemDetailPage:has(.detailImageContainer .cardImageIcon.album) .detailRibbon {
+  position: relative !important;
+  inset: auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+  width: auto !important;
+  margin: 0 0 1.25rem !important;
+  padding: 0 5dvw !important;
+}
+
+.itemDetailPage:has(.detailImageContainer .cardImageIcon.album) .detailPagePrimaryContent {
+  margin-top: 0 !important;
+  padding: 0 5dvw 1rem !important;
+}
+
+.itemDetailPage .detailPagePrimaryContent {
+  padding-bottom: 1rem !important;
+}
+
+.itemDetailPage .detailSectionContent > .itemGenres:empty {
+  display: none;
+}
+
+.itemDetailPage .detailSectionContent > .overview {
+  margin-top: 0.25rem !important;
+}
+
+.itemDetailPage .detailPageSecondaryContainer {
+  padding-top: 0.25rem !important;
+}
+
+.itemDetailPage .detailPageSecondaryContainer .sectionTitle:first-child {
+  margin-top: 0 !important;
+}
+
+#listChildrenCollapsible .itemsContainer.vertical-list {
+  padding-inline: 0 !important;
+}
+
+#listChildrenCollapsible.verticalSection-extrabottompadding {
+  padding-bottom: 0 !important;
+  margin-bottom: 1rem !important;
+}
+
+@media (min-width: 600px) {
+  #listChildrenCollapsible .itemsContainer.vertical-wrap {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fill, minmax(clamp(8.5rem, 14vw, 11.5rem), 1fr)) !important;
+    gap: 1rem !important;
+    padding-inline: 0 !important;
+  }
+
+  #listChildrenCollapsible .itemsContainer.vertical-wrap .card {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  #listChildrenCollapsible .itemsContainer.vertical-wrap .cardBox {
+    margin: 0 !important;
+  }
+}
+
+.itemDetailPage:has(.detailImageContainer .cardImageIcon.album) .detailPagePrimaryContent .detailSection {
+  margin-top: 0 !important;
+}
+
+.layout-desktop .itemDetailPage:has(.detailImageContainer .cardImageIcon.album) .detailPagePrimaryContent .detailSectionContent,
+.layout-desktop .itemDetailPage:has(.detailImageContainer .cardImageIcon.album) .detailPagePrimaryContent .itemDetailsGroup {
+  max-width: min(52dvw, 48rem);
+}
+
+/* Single-layer glass track selectors with vertically centered chevron */
+.trackSelections .selectContainer {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+  margin-bottom: 0.5rem !important;
+}
+
+.trackSelections .selectContainer .selectLabel {
+  margin-bottom: 0;
+  color: var(--jf-text-secondary);
+}
+
+.trackSelections .detailTrackSelect {
+  flex: 1 1 auto;
+  min-width: 0;
+  border-radius: var(--jf-radius-sm) !important;
+  backdrop-filter: var(--jf-blur-sm);
+  -webkit-backdrop-filter: var(--jf-blur-sm);
+  background-color: var(--jf-glass-bg-subtle) !important;
+  border: 1px solid var(--jf-glass-border) !important;
+  padding: 0.45rem 2.25rem 0.45rem 0.85rem !important;
+  color: var(--jf-text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.trackSelections .detailTrackSelect:disabled {
+  opacity: 0.85;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.trackSelections .detailTrackSelect option {
+  background-color: var(--jf-palette-background-paper) !important;
+  color: #fff;
+  border: none;
+}
+
+.trackSelections .detailTrackSelect option:checked {
+  background-color: var(--jf-palette-primary-main) !important;
+  color: #fff;
+}
+
+.trackSelections .selectContainer > .selectArrowContainer {
+  position: absolute;
+  right: 0.65rem;
+  top: 50%;
+  transform: translateY(-50%);
+  height: auto;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  color: var(--jf-text-secondary);
+}
+
+.trackSelections .selectVideoContainer:has(select:disabled) > .selectArrowContainer {
+  display: none;
+}
+
+/* Desktop detail backdrop: seamless eased dissolve on left & bottom (only when backdrop image exists) */
+.layout-desktop:has(.itemDetailPage:not(.hide)) .backdropContainer:has(.backdropImage.displayingBackdropImage) {
+  position: absolute;
+  top: 0;
+  left: 22dvw;
+  right: 0;
+  width: auto;
+  height: 100dvh;
+  -webkit-mask-image:
+    linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(0, 0, 0, 0.03) 8%,
+      rgba(0, 0, 0, 0.12) 18%,
+      rgba(0, 0, 0, 0.28) 28%,
+      rgba(0, 0, 0, 0.5) 40%,
+      rgba(0, 0, 0, 0.74) 54%,
+      rgba(0, 0, 0, 0.91) 68%,
+      #000 84%
+    ),
+    linear-gradient(
+      0deg,
+      transparent 0%,
+      rgba(0, 0, 0, 0.06) 10%,
+      rgba(0, 0, 0, 0.22) 22%,
+      rgba(0, 0, 0, 0.48) 36%,
+      rgba(0, 0, 0, 0.76) 52%,
+      rgba(0, 0, 0, 0.94) 68%,
+      #000 82%
+    );
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(0, 0, 0, 0.03) 8%,
+      rgba(0, 0, 0, 0.12) 18%,
+      rgba(0, 0, 0, 0.28) 28%,
+      rgba(0, 0, 0, 0.5) 40%,
+      rgba(0, 0, 0, 0.74) 54%,
+      rgba(0, 0, 0, 0.91) 68%,
+      #000 84%
+    ),
+    linear-gradient(
+      0deg,
+      transparent 0%,
+      rgba(0, 0, 0, 0.06) 10%,
+      rgba(0, 0, 0, 0.22) 22%,
+      rgba(0, 0, 0, 0.48) 36%,
+      rgba(0, 0, 0, 0.76) 52%,
+      rgba(0, 0, 0, 0.94) 68%,
+      #000 82%
+    );
+  mask-composite: intersect;
+}
+
+/* Soft eased top veil only when a backdrop image exists (keeps navbar legible over bright posters) */
+.layout-desktop:has(.itemDetailPage:not(.hide)):has(.backdropImage.displayingBackdropImage) .backgroundContainer.withBackdrop {
+  left: 0;
+  right: 0;
+  width: 100%;
   position: absolute;
   opacity: 1;
+  background-color: transparent !important;
+  background-image: linear-gradient(
+    180deg,
+    rgba(var(--jf-prim-canvas), 0.55) 0%,
+    rgba(var(--jf-prim-canvas), 0.24) 9%,
+    rgba(var(--jf-prim-canvas), 0.06) 18%,
+    rgba(var(--jf-prim-canvas), 0) 28%
+  );
 }
 
-html{
-    background-color: var(--jf-palette-background-default) !important;
+/* Detail pages with NO backdrop image (e.g. Actor/Person): clean uniform canvas, zero gradient */
+.layout-desktop:has(.itemDetailPage:not(.hide)) .backgroundContainer:not(.withBackdrop),
+.layout-desktop:has(.itemDetailPage:not(.hide)):not(:has(.backdropImage.displayingBackdropImage)) .backgroundContainer {
+  left: 0;
+  right: 0;
+  width: 100%;
+  background-color: transparent !important;
+  background-image: none !important;
 }
 
+body:not(:has(.itemDetailPage:not(.hide))) .backgroundContainer:not(.withBackdrop) {
+  left: 0;
+  right: 0;
+  width: 100%;
+  background-image: none;
+}
 
 #reactRoot:has(#indexPage:not(.hide)) > .backgroundContainer,
 #reactRoot:has([aria-controls="library-view-menu"]) > .backgroundContainer {
-    background: none;
-    background-color: var(--jf-palette-background-transparent);
-    backdrop-filter: var(--jf-blur-base) saturate(50%) brightness(30%);
-    -webkit-backdrop-filter: var(--jf-blur-base) saturate(50%) brightness(30%);
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100dvw;
-    height: 100dvh;
-    z-index: 0;
+  background: none;
+  background-color: var(--jf-palette-background-transparent);
+  backdrop-filter: var(--jf-blur-dim);
+  -webkit-backdrop-filter: var(--jf-blur-dim);
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100dvw;
+  height: 100dvh;
+  z-index: 0;
 }
 
 #reactRoot:has(#indexPage:not(.hide)) > .backdropContainer,
 #reactRoot:has([aria-controls="library-view-menu"]) > .backdropContainer {
-    position: fixed;
-    top: 0;
-    left: 0;
-    height: 134dvh;
-    animation: parallax-move linear;
-    animation-timeline: scroll();
-    animation-range: entry 0% cover 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100dvw;
+  height: 100dvh;
 }
 
 #reactRoot:has(#indexPage:not(.hide)) > .backdropContainer > .backdropImage,
 #reactRoot:has([aria-controls="library-view-menu"]) > .backdropContainer > .backdropImage {
-  animation: kenBurns 30s ease-in-out infinite alternate;
+  filter: blur(var(--jf-blur-amount-dim));
+  animation: kenBurns var(--jf-backdrop-kenburns-duration) ease-in-out infinite alternate;
 }
 
 @keyframes kenBurns {
   0% { transform: scale(1) translate(0, 0) rotateZ(0deg); }
-  100% { transform: scale(1.5) translate(-10%, 10%) rotateZ(5deg); }
+  100% { transform: scale(1.22) translate(-4%, 4%) rotateZ(2deg); }
 }
 
-@keyframes parallax-move {
-  from { transform: translateY(0); }
-  to { transform: translateY(-300px); }
+/* Tablet & Mobile (unified <= 899px overrides, matching .layout-desktop specificity) */
+@media (max-width: 899px) {
+  .layout-desktop .backdropContainer,
+  .layout-desktop .backgroundContainer,
+  #reactRoot > .backdropContainer,
+  #reactRoot > .backgroundContainer,
+  #reactRoot:has(.itemDetailPage:not(.hide)) > .backdropContainer,
+  #reactRoot:has(.itemDetailPage:not(.hide)) > .backgroundContainer {
+    left: 0;
+    right: 0;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  #reactRoot:has(.itemDetailPage:not(.hide)) > .backdropContainer {
+    display: block !important;
+    opacity: var(--jf-backdrop-mobile-opacity) !important;
+    filter: blur(var(--jf-backdrop-mobile-blur)) saturate(1.1);
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  #reactRoot:has(#indexPage:not(.hide)) > .backdropContainer > .backdropImage,
+  #reactRoot:has([aria-controls="library-view-menu"]) > .backdropContainer > .backdropImage {
+    animation: none;
+  }
+
+  .itemDetailPage:has(.detailImageContainer .cardImageIcon.album) .detailImageContainer:not(.hide-desktop):not(.hide-tv) {
+    width: min(64vw, 18rem) !important;
+    height: min(64vw, 18rem) !important;
+    margin: 4.5rem auto 1rem !important;
+  }
+
+  .itemDetailPage:has(.detailImageContainer .cardImageIcon.person) .detailImageContainer:not(.hide-desktop):not(.hide-tv) {
+    width: min(44vw, 12.5rem) !important;
+    margin: 4.5rem auto 1rem !important;
+  }
+
+  .layout-desktop .detailRibbon,
+  .itemDetailPage .detailRibbon,
+  .itemDetailPage:has(.detailImageContainer .cardImageIcon.album) .detailRibbon,
+  .itemDetailPage:has(.detailImageContainer .cardImageIcon.person) .detailRibbon {
+    position: relative !important;
+    inset: auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    width: auto !important;
+    margin: 0 0 0.85rem !important;
+    padding: 0.5rem 1rem 0 !important;
+  }
+
+  .itemDetailPage .detailRibbon {
+    align-items: center !important;
+    text-align: center !important;
+  }
+
+  .itemDetailPage .infoWrapper {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center !important;
+  }
+
+  .itemDetailPage .nameContainer,
+  .itemDetailPage .itemName,
+  .itemDetailPage .parentName,
+  .itemDetailPage .parentNameLast,
+  .itemDetailPage .itemMiscInfo,
+  .itemDetailPage .itemMiscInfo-primary,
+  .itemDetailPage .itemMiscInfo-secondary {
+    width: 100%;
+    justify-content: center !important;
+    text-align: center !important;
+  }
+
+  .itemDetailPage .itemName {
+    max-width: 100%;
+    overflow: visible !important;
+    overflow-wrap: anywhere;
+    text-overflow: clip !important;
+    white-space: normal !important;
+  }
+
+  .itemDetailPage .detailRibbon .mainDetailButtons {
+    width: 100%;
+    justify-content: center !important;
+  }
+
+  .layout-desktop .detailPagePrimaryContent,
+  .itemDetailPage .detailPagePrimaryContent,
+  .itemDetailPage:has(.detailImageContainer .cardImageIcon.album) .detailPagePrimaryContent,
+  .itemDetailPage:has(.detailImageContainer .cardImageIcon.person) .detailPagePrimaryContent {
+    margin-top: 0 !important;
+    padding: 0.85rem 1rem 1.25rem !important;
+    background-color: var(--jf-glass-surface-sheet);
+    background-image: none;
+    backdrop-filter: var(--jf-blur-sheet);
+    -webkit-backdrop-filter: var(--jf-blur-sheet);
+    border-top: 1px solid var(--jf-glass-border);
+    border-radius: 1.25rem 1.25rem 0 0;
+  }
+
+  .itemDetailPage .detailPagePrimaryContent .detailSection {
+    padding-top: 0 !important;
+  }
+
+  .layout-desktop .itemDetailPage:not(:has(.detailImageContainer .cardImageIcon.album)) .detailPagePrimaryContent .trackSelections,
+  .layout-desktop .itemDetailPage:not(:has(.detailImageContainer .cardImageIcon.album)) .detailPagePrimaryContent .detailSectionContent,
+  .layout-desktop .itemDetailPage:not(:has(.detailImageContainer .cardImageIcon.album)) .detailPagePrimaryContent .itemDetailsGroup,
+  .layout-desktop .itemDetailPage:has(.detailImageContainer .cardImageIcon.album) .detailPagePrimaryContent .detailSectionContent,
+  .layout-desktop .itemDetailPage:has(.detailImageContainer .cardImageIcon.album) .detailPagePrimaryContent .itemDetailsGroup {
+    max-width: none;
+  }
 }
 
-.detailTrackSelect{
-    border-radius: var(--jf-card-borderRadius);
-    backdrop-filter: var(--jf-blur-base) saturate(50%) brightness(30%);
-    background-color: var(--jf-palette-background-transparent);
-    border: none;
-    padding: .1em 1em !important;
+@media (max-width: 599px) {
+  .itemDetailPage .detailRibbon .detailButton:not(.btnPlay):not(.btnResume) {
+    width: var(--jf-detail-btn-size-mobile);
+    height: var(--jf-detail-btn-size-mobile);
+    min-width: var(--jf-detail-btn-size-mobile);
+    min-height: var(--jf-detail-btn-size-mobile);
+  }
 }
-
-
-
-.detailTrackSelect option {
-    background-color: var(--jf-palette-background-paper) !important;
-    border: none;
-}
-
-.detailTrackSelect option:checked{
-    background-color: #00a5dc !important;
-    color: #ffffff;
-}
-

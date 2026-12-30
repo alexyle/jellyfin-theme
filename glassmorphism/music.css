@@ -1,38 +1,261 @@
-.nowPlayingBar{
-    bottom: 1dvh;
-    left: 2dvw;
-    right: 2dvw;
-    height: 9dvh;
-    border-radius: var(--jf-card-borderRadius);
-    background-color: var(--jf-palette-background-transparent) !important;
-    backdrop-filter: var(--jf-blur-base);
+/* Floating frosted-glass audio player bar (desktop & tablet >= 600px) */
+body:has(.nowPlayingBar:not(.hide)) .page:not(.hide) {
+  padding-bottom: 8.5rem;
 }
 
-
-.nowPlayingBar::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  padding: 1px; /* épaisseur bordure */
-  border-radius: inherit;
-  background: linear-gradient(var(--jf-border-gradient));
-  -webkit-mask:
-    linear-gradient(#fff 0 0) content-box,
-    linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
+.appfooter {
+  position: fixed !important;
+  inset: auto var(--jf-music-bar-inset-x) max(var(--jf-music-bar-inset-bottom), env(safe-area-inset-bottom)) !important;
+  width: auto !important;
+  z-index: 1000;
+  background: transparent !important;
   pointer-events: none;
-
 }
 
-.nowPlayingBarPositionContainer{
-   top: 3.56em;
+.nowPlayingBar {
+  pointer-events: auto;
+  position: relative !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.6rem 1.15rem 1.85rem !important;
+  border-radius: var(--jf-radius-lg);
+  background-color: var(--jf-glass-surface-elevated) !important;
+  background-image: none !important;
+  backdrop-filter: var(--jf-blur-lg);
+  -webkit-backdrop-filter: var(--jf-blur-lg);
+  border: 1px solid var(--jf-glass-border-strong);
+  box-shadow: var(--jf-glass-highlight-top), var(--jf-shadow-floating);
+  overflow: visible;
 }
 
-.mdl-slider-background-flex-container{
-     padding: 0 1em;
+.nowPlayingBar .nowPlayingBarTop {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  height: auto !important;
+  min-height: 0 !important;
+  position: static !important;
 }
 
-.appfooter{
- background: transparent;
+.nowPlayingBar .nowPlayingBarInfoContainer {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+  flex: 1 1 0;
+  max-width: 34%;
+  position: static !important;
+}
+
+@keyframes rotating {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.nowPlayingBar .nowPlayingImage {
+  width: var(--jf-music-disc-size) !important;
+  min-width: var(--jf-music-disc-size) !important;
+  height: var(--jf-music-disc-size) !important;
+  border-radius: 50% !important;
+  background-size: cover;
+  background-position: center;
+  border: 0 !important;
+  box-shadow: 0 3px 12px rgba(var(--jf-prim-shadow), 0.4);
+  flex: 0 0 auto;
+  animation: rotating var(--jf-music-disc-spin-duration) linear infinite;
+  -webkit-mask: radial-gradient(circle at center, transparent var(--jf-music-disc-hole-size), black calc(var(--jf-music-disc-hole-size) + 1%)) no-repeat center/100% 100%;
+  mask: radial-gradient(circle at center, transparent var(--jf-music-disc-hole-size), black calc(var(--jf-music-disc-hole-size) + 1%)) no-repeat center/100% 100%;
+  background-clip: padding-box;
+}
+
+.nowPlayingBarTop:has(.nowPlayingBarCenter .material-icons.play_arrow) .nowPlayingImage,
+.nowPlayingBarTop:has(.nowPlayingBarCenter .material-icons.play_circle_filled) .nowPlayingImage {
+  animation-play-state: paused;
+}
+
+.nowPlayingBarTop:has(.nowPlayingBarCenter .material-icons.pause) .nowPlayingImage,
+.nowPlayingBarTop:has(.nowPlayingBarCenter .material-icons.pause_circle_filled) .nowPlayingImage {
+  animation-play-state: running;
+}
+
+/* Also style the full-screen queue / now playing disc */
+.nowPlayingPageImage {
+  border-radius: 50% !important;
+  animation: rotating var(--jf-music-disc-spin-duration) linear infinite paused;
+  -webkit-mask: radial-gradient(circle at center, transparent var(--jf-music-disc-hole-size), black calc(var(--jf-music-disc-hole-size) + 1%)) no-repeat center/100% 100%;
+  mask: radial-gradient(circle at center, transparent var(--jf-music-disc-hole-size), black calc(var(--jf-music-disc-hole-size) + 1%)) no-repeat center/100% 100%;
+  background-clip: padding-box;
+}
+
+.nowPlayingInfoContainer:has(.nowPlayingInfoControls .material-icons.pause) .nowPlayingPageImage,
+.nowPlayingInfoContainer:has(.nowPlayingInfoControls .material-icons.pause_circle_filled) .nowPlayingPageImage {
+  animation-play-state: running;
+}
+
+.nowPlayingBar .nowPlayingBarText,
+.nowPlayingBar .nowPlayingBarText > div,
+.nowPlayingBar .nowPlayingBarText a {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nowPlayingBar .nowPlayingBarSecondaryText {
+  color: var(--jf-text-secondary);
+}
+
+.nowPlayingBar .nowPlayingBarCenter {
+  display: flex !important;
+  position: static !important;
+  transform: none !important;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+  flex: 0 0 auto;
+  min-width: 0;
+}
+
+.nowPlayingBar .nowPlayingBarCurrentTime {
+  margin-left: 0.45rem;
+  font-size: 0.82rem;
+  color: var(--jf-text-secondary);
+  white-space: nowrap;
+}
+
+.nowPlayingBar .nowPlayingBarRight {
+  display: flex !important;
+  position: static !important;
+  transform: none !important;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.2rem;
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+/* Progress slider cleanly inset above bottom border */
+.nowPlayingBar .nowPlayingBarPositionContainer {
+  position: absolute !important;
+  left: 1.5rem !important;
+  right: 1.5rem !important;
+  bottom: 0.45rem !important;
+  top: auto !important;
+  width: auto !important;
+  height: 1rem !important;
+  margin: 0 !important;
+  z-index: 3;
+}
+
+.nowPlayingBar .mdl-slider-background-flex-container {
+  padding: 0 !important;
+}
+
+/* Tablet refinement (600px–899px): keep transport controls visible and uncrowded */
+@media (max-width: 899px) and (min-width: 600px) {
+  .nowPlayingBar .nowPlayingBarInfoContainer {
+    max-width: 38%;
+  }
+
+  .nowPlayingBar .nowPlayingBarRight .nowPlayingBarVolumeSliderContainer,
+  .nowPlayingBar .nowPlayingBarCenter .stopButton {
+    display: none !important;
+  }
+}
+
+/* Unified mobile 3-row grid (<= 599px, zero 360/361px cliff, zero overlaps) */
+@media (max-width: 599px) {
+  .appfooter {
+    inset: auto var(--jf-music-bar-inset-x-mobile) max(var(--jf-music-bar-inset-bottom-mobile), env(safe-area-inset-bottom)) !important;
+  }
+
+  .nowPlayingBar {
+    min-height: 0 !important;
+    height: auto !important;
+    padding: 0.55rem 0.75rem 0.6rem !important;
+    border-radius: var(--jf-radius-md);
+  }
+
+  .nowPlayingBar .nowPlayingBarTop {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto auto;
+    align-items: center;
+    column-gap: 0.5rem;
+    row-gap: 0.3rem;
+    height: auto !important;
+    min-height: 0 !important;
+  }
+
+  .nowPlayingBar .nowPlayingBarInfoContainer {
+    grid-column: 1;
+    grid-row: 1;
+    max-width: none !important;
+    width: 100%;
+    height: auto !important;
+    gap: 0.6rem;
+  }
+
+  .nowPlayingBar .nowPlayingImage {
+    width: var(--jf-music-disc-size-mobile) !important;
+    min-width: var(--jf-music-disc-size-mobile) !important;
+    height: var(--jf-music-disc-size-mobile) !important;
+  }
+
+  .nowPlayingBar .nowPlayingBarRight {
+    grid-column: 2;
+    grid-row: 1;
+    max-width: none;
+    width: auto;
+    flex: none;
+    gap: 0;
+  }
+
+  .nowPlayingBar .nowPlayingBarRight .mdl-button:not(:last-child),
+  .nowPlayingBar .nowPlayingBarRight .mediaButton:not(:last-child),
+  .nowPlayingBar .nowPlayingBarRight .nowPlayingBarVolumeSliderContainer {
+    display: none !important;
+  }
+
+  .nowPlayingBar .nowPlayingBarRight .mdl-button:last-child,
+  .nowPlayingBar .nowPlayingBarRight .mediaButton:last-child {
+    width: 2.5rem;
+    min-width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+  }
+
+  .nowPlayingBar .nowPlayingBarCenter {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-self: center;
+    gap: 0.35rem;
+  }
+
+  .nowPlayingBar .nowPlayingBarCenter .mediaButton {
+    width: 2.5rem;
+    min-width: 2.5rem;
+    height: 2.5rem;
+    padding: 0.25rem;
+  }
+
+  .nowPlayingBar .nowPlayingBarPositionContainer {
+    position: relative !important;
+    inset: auto !important;
+    grid-column: 1 / -1;
+    grid-row: 3;
+    width: 100% !important;
+    height: 1.15rem !important;
+  }
+}
+
+@media (max-width: 420px) {
+  .nowPlayingBar .nowPlayingBarCenter .stopButton,
+  .nowPlayingBar .nowPlayingBarCenter .nowPlayingBarCurrentTime {
+    display: none !important;
+  }
 }

@@ -1,23 +1,72 @@
-.MuiAppBar-colorDefault{
-    background-color: var(--jf-palette-background-transparent);
-    backdrop-filter: var(--jf-blur-base);
-    -webkit-backdrop-filter: blur(16px) saturate(180%);
-    box-shadow: none !important;
-    background-image: none !important;
+/* Top app bars: respect .MuiAppBar-colorTransparent (swaps to .MuiAppBar-colorDefault on scroll) */
+.skinHeader:not(.osdHeader),
+.MuiAppBar-colorDefault {
+  background-color: var(--jf-glass-surface-header) !important;
+  background-image: none !important;
+  backdrop-filter: var(--jf-blur-base);
+  -webkit-backdrop-filter: var(--jf-blur-base);
+  border-bottom: 1px solid var(--jf-glass-border-subtle) !important;
+  box-shadow: var(--jf-shadow-header) !important;
 }
 
-.MuiAppBar-colorDefault::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  padding-bottom: 1px; /* épaisseur bordure */
-  border-radius: inherit;
-  background: linear-gradient(var(--jf-border-gradient));
-  -webkit-mask:
-    linear-gradient(#fff 0 0) content-box,
-    linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  pointer-events: none;
+.MuiAppBar-colorTransparent {
+  background-color: transparent !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-bottom: 0 !important;
+  box-shadow: none !important;
+}
 
+/* Soften oversized solid cyan header user avatar */
+.MuiAppBar-root .MuiAvatar-root,
+.headerUserButton .MuiAvatar-root {
+  background: rgba(var(--jf-prim-primary-main), 0.28) !important;
+  border: 1px solid rgba(var(--jf-prim-primary-main), 0.6);
+  box-shadow: var(--jf-glass-highlight-top);
+  color: var(--jf-text-on-accent) !important;
+}
+
+/* Subtle active state on header More menu button when library tab is overflowed */
+.MuiAppBar-root .MuiButton-root[aria-expanded="true"] {
+  background: var(--jf-glass-bg-hover);
+  border-radius: var(--jf-radius-pill);
+}
+
+/* Navigation Drawer */
+.MuiDrawer-paper,
+.mainDrawer {
+  background-color: var(--jf-glass-surface-drawer) !important;
+  background-image: none !important;
+  backdrop-filter: var(--jf-blur-lg);
+  -webkit-backdrop-filter: var(--jf-blur-lg);
+  border-right: 1px solid var(--jf-glass-border) !important;
+  box-shadow: var(--jf-shadow-drawer) !important;
+}
+
+.MuiDrawer-paper > .MuiBox-root,
+.MuiDrawer-paper .MuiList-root:last-child,
+.mainDrawer .scrollContainer {
+  padding-bottom: 2.5rem !important;
+}
+
+.MuiDrawer-paper .MuiListItemButton-root,
+.navMenuOption {
+  margin: 0.15rem 0.5rem;
+  border-radius: var(--jf-radius-sm) !important;
+  border: 1px solid transparent;
+  transition: background-color var(--jf-duration-fast) ease,
+              border-color var(--jf-duration-fast) ease;
+}
+
+.MuiDrawer-paper .MuiListItemButton-root:hover,
+.navMenuOption:hover {
+  background: var(--jf-glass-bg-hover) !important;
+}
+
+.MuiDrawer-paper .MuiListItemButton-root.Mui-selected,
+.navMenuOption-selected {
+  background: rgba(var(--jf-prim-primary-main), 0.18) !important;
+  border-color: rgba(var(--jf-prim-primary-main), 0.42);
+  color: var(--jf-text-on-accent) !important;
 }

@@ -1,9 +1,8 @@
-@import url("https://cdn.jsdelivr.net/gh/alexyle/jellyfin-theme@main/glassmorphism/reset.css");
-@import url("https://cdn.jsdelivr.net/gh/alexyle/jellyfin-theme@main/glassmorphism/tokens.css");
-@import url("https://cdn.jsdelivr.net/gh/alexyle/jellyfin-theme@main/glassmorphism/cards.css");
-@import url("https://cdn.jsdelivr.net/gh/alexyle/jellyfin-theme@main/glassmorphism/header.css");
-@import url("https://cdn.jsdelivr.net/gh/alexyle/jellyfin-theme@main/glassmorphism/dialog.css");
-@import url("https://cdn.jsdelivr.net/gh/alexyle/jellyfin-theme@main/glassmorphism/backdrop.css");
-@import url("https://cdn.jsdelivr.net/gh/alexyle/jellyfin-theme@main/glassmorphism/music.css");
-
-
+@import url("./tokens.css");
+@import url("./reset.css");
+@import url("./cards.css");
+@import url("./header.css");
+@import url("./dialog.css");
+@import url("./backdrop.css");
+@import url("./music.css");
+@import url("./video.css");

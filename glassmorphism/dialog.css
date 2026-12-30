@@ -1,94 +1,208 @@
-.MuiPaper-rounded{
-    background-color: var(--jf-palette-background-transparent);
-    backdrop-filter: var(--jf-blur-base);
-    -webkit-backdrop-filter: blur(16px) saturate(180%);
-    box-shadow: none !important;
-    background-image: none !important;
-    border-radius: var(--jf-card-borderRadius);
-
+/* Dialogs */
+.MuiDialog-paper,
+.dialog {
+  position: relative;
+  background-color: var(--jf-glass-surface-elevated) !important;
+  background-image: none !important;
+  backdrop-filter: var(--jf-blur-lg);
+  -webkit-backdrop-filter: var(--jf-blur-lg);
+  border: 1px solid var(--jf-glass-border-strong) !important;
+  box-shadow: var(--jf-glass-highlight-top), var(--jf-shadow-floating) !important;
+  border-radius: var(--jf-radius-lg) !important;
+  box-sizing: border-box;
+  max-width: min(calc(100vw - 2rem), 46rem);
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
 }
 
-
-
-.MuiPaper-rounded::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  padding: 1px; /* épaisseur bordure */
-  border-radius: inherit;
-  background: linear-gradient(var(--jf-border-gradient));
-  -webkit-mask:
-    linear-gradient(#fff 0 0) content-box,
-    linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  pointer-events: none;
-
+/* Popovers & Menus (do NOT override position — MUI relies on position: absolute to stay compact & anchored!) */
+.MuiPopover-paper,
+.MuiMenu-paper {
+  background-color: var(--jf-glass-surface-elevated) !important;
+  background-image: none !important;
+  backdrop-filter: var(--jf-blur-lg);
+  -webkit-backdrop-filter: var(--jf-blur-lg);
+  border: 1px solid var(--jf-glass-border-strong) !important;
+  box-shadow: var(--jf-glass-highlight-top), var(--jf-shadow-floating) !important;
+  border-radius: var(--jf-radius-md) !important;
+  max-height: min(82dvh, 46rem);
+  padding-block: 0.35rem;
+  overflow-y: auto;
 }
 
-.MuiMenuItem-gutters:hover{
-    background-color: var(--jf-palette-secondary-main-transparent);
+/* Action Sheets */
+.actionSheet {
+  position: relative;
+  background-color: var(--jf-glass-surface-elevated) !important;
+  background-image: none !important;
+  backdrop-filter: var(--jf-blur-lg);
+  -webkit-backdrop-filter: var(--jf-blur-lg);
+  border: 1px solid var(--jf-glass-border-strong) !important;
+  box-shadow: var(--jf-glass-highlight-top), var(--jf-shadow-floating) !important;
+  border-radius: var(--jf-radius-md) !important;
+  max-height: min(76dvh, 42rem);
+  overflow-y: auto;
 }
 
-.css-1v2vhpl{
-    scrollbar-width: none;
+@supports not selector(::-webkit-scrollbar) {
+  .MuiPopover-paper,
+  .MuiMenu-paper,
+  .actionSheet {
+    scrollbar-width: thin;
+    scrollbar-color: var(--jf-scrollbar-thumb) transparent;
+  }
 }
 
-.css-ecgo44{
-    background-color: var(--jf-palette-background-transparent);
-    box-shadow: none !important;
-    background-image: none !important;
+.MuiPopover-paper::-webkit-scrollbar,
+.MuiMenu-paper::-webkit-scrollbar,
+.actionSheet::-webkit-scrollbar {
+  width: 5px;
 }
 
-.dialog{
-    background-color: var(--jf-palette-background-transparent);
-    backdrop-filter: var(--jf-blur-base);
-    -webkit-backdrop-filter: blur(16px) saturate(180%);
-    box-shadow: none !important;
-    background-image: none !important;
-    border-radius: var(--jf-card-borderRadius) !important;
+.MuiPopover-paper::-webkit-scrollbar-thumb,
+.MuiMenu-paper::-webkit-scrollbar-thumb,
+.actionSheet::-webkit-scrollbar-thumb {
+  background: var(--jf-scrollbar-thumb);
+  border-radius: var(--jf-radius-pill);
 }
 
-
-.dialog::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  padding: 1px; /* épaisseur bordure */
-  border-radius: inherit;
-  background: linear-gradient(var(--jf-border-gradient));
-  -webkit-mask:
-    linear-gradient(#fff 0 0) content-box,
-    linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  pointer-events: none;
+.MuiPopover-paper::-webkit-scrollbar-button,
+.MuiMenu-paper::-webkit-scrollbar-button,
+.actionSheet::-webkit-scrollbar-button {
+  display: none !important;
 }
 
-.actionSheetMenuItem:hover{
-    background-color: var(--jf-palette-secondary-main-transparent);
+/* Accordions inside filter popovers */
+.MuiPopover-paper .MuiAccordion-root,
+.MuiAccordion-root {
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  border-bottom: 1px solid var(--jf-glass-border-subtle);
 }
 
-.css-epnusv{
-    background-color: var(--jf-palette-background-transparent);
-    backdrop-filter: var(--jf-blur-base);
-    -webkit-backdrop-filter: blur(16px) saturate(180%);
-    box-shadow: none !important;
-    background-image: none !important;
+.MuiAccordionSummary-root.Mui-expanded {
+  background: rgba(var(--jf-prim-primary-main), 0.22) !important;
+  border-left: 2px solid var(--jf-palette-primary-main);
 }
 
+/* Menu items & hover/active states */
+.MuiMenu-list .MuiMenuItem-root {
+  justify-content: flex-start;
+  gap: 0.75rem;
+}
 
-.css-epnusv::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  padding-right: 1px; /* épaisseur bordure */
-  border-radius: inherit;
-  background: linear-gradient(var(--jf-border-gradient));
-  -webkit-mask:
-    linear-gradient(#fff 0 0) content-box,
-    linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  pointer-events: none;
+.MuiMenuItem-root.Mui-selected,
+.MuiMenuItem-root:has(.MuiListItemIcon-root svg[data-testid*="Arrow"]),
+.MuiMenuItem-root:has(svg[data-testid="ArrowUpwardIcon"]),
+.MuiMenuItem-root:has(svg[data-testid="ArrowDownwardIcon"]) {
+  background: rgba(var(--jf-prim-primary-main), 0.18) !important;
+  color: var(--jf-text-on-accent);
+  font-weight: 500;
+}
+
+.MuiMenuItem-root:hover,
+.MuiMenuItem-gutters:hover,
+.actionSheetMenuItem:hover {
+  background-color: var(--jf-palette-secondary-main-transparent) !important;
+}
+
+/* AlphaPicker frosted vertical rail — comfortably sized & usable */
+.alphaPicker-fixed-right {
+  left: auto !important;
+  right: 0.5rem !important;
+  width: var(--jf-alphapicker-width) !important;
+  z-index: 12;
+}
+
+.alphaPicker-fixed-right > .MuiPaper-root {
+  width: 100% !important;
+  background-color: var(--jf-glass-surface-elevated) !important;
+  background-image: none !important;
+  backdrop-filter: var(--jf-blur-base);
+  -webkit-backdrop-filter: var(--jf-blur-base);
+  border: 1px solid var(--jf-glass-border) !important;
+  border-radius: var(--jf-radius-pill) !important;
+  box-shadow: var(--jf-shadow-control) !important;
+  padding: 0.4rem 0.15rem !important;
+  max-height: calc(100dvh - 9.5rem) !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  scrollbar-width: none !important;
+}
+
+.alphaPicker-fixed-right > .MuiPaper-root::-webkit-scrollbar {
+  display: none;
+}
+
+.alphaPicker-fixed-right .MuiToggleButtonGroup-root {
+  width: 100%;
+  min-width: 0;
+}
+
+.alphaPicker-fixed-right .MuiToggleButton-root {
+  width: 100%;
+  min-width: 0;
+  min-height: 1.65rem;
+  padding: 0.15rem 0.25rem;
+  line-height: 1.25;
+  font-size: var(--jf-alphapicker-font-size);
+  font-weight: 500;
+  border: 0 !important;
+  border-radius: var(--jf-radius-pill) !important;
+  color: var(--jf-text-secondary);
+}
+
+.alphaPicker-fixed-right .MuiToggleButton-root:hover,
+.alphaPicker-fixed-right .MuiToggleButton-root.Mui-selected {
+  background: rgba(var(--jf-prim-primary-main), 0.24) !important;
+  color: var(--jf-text-on-accent);
+}
+
+@media (max-width: 599px) {
+  .MuiDialog-paper,
+  .dialog:not(.actionSheet) {
+    width: calc(100vw - 1.5rem);
+    max-width: calc(100vw - 1.5rem);
+    max-height: calc(100dvh - 1.5rem);
+    margin: 0.75rem;
+    border-radius: var(--jf-radius-md) !important;
+  }
+
+  .actionSheet,
+  .MuiPopover-paper,
+  .MuiMenu-paper {
+    max-width: min(calc(100vw - 3.6rem), 19rem) !important;
+    max-height: min(64dvh, 27rem) !important;
+  }
+
+  body:has(.nowPlayingBar:not(.hide)) .actionSheet,
+  body:has(.nowPlayingBar:not(.hide)) .dialog.actionSheet {
+    max-height: calc(100dvh - 14.5rem) !important;
+    margin-bottom: 9rem !important;
+  }
+
+  .MuiDialogActions-root,
+  .actionSheet {
+    flex-wrap: wrap;
+  }
+
+  .alphaPicker-fixed-right {
+    right: 0.4rem !important;
+    width: var(--jf-alphapicker-width-mobile) !important;
+    max-width: var(--jf-alphapicker-width-mobile) !important;
+  }
+
+  .alphaPicker-fixed-right > .MuiPaper-root {
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: calc(100dvh - 10.5rem) !important;
+  }
+
+  .alphaPicker-fixed-right .MuiToggleButton-root {
+    min-height: 1.85rem;
+    padding: 0.18rem 0.2rem;
+    font-size: var(--jf-alphapicker-font-size-mobile);
+    line-height: 1.25;
+  }
 }

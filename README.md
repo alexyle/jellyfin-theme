@@ -36,6 +36,10 @@ This theme is a fork of the original design shared on Reddit: [My custom CSS for
 
 ![Glassmorphism Screenshot 6](https://github.com/alexyle/jellyfin-theme/blob/main/assets/298199076-a7b851a6-303f-8412-a7bc-6362a92e0d0a.png?raw=true)
 
+### Custom Video Player
+
+![Glassmorphism Video Player](https://github.com/alexyle/jellyfin-theme/blob/main/assets/video-player.png?raw=true)
+
 ### Liquid glass
 
 ![Glassmorphism Screenshot 7](https://github.com/alexyle/jellyfin-theme/blob/main/assets/298199076-a7b851a6-323f-8412-a7bc-6362a92e0d0a.png?raw=true)
@@ -67,5 +71,39 @@ Follow these simple steps to apply the Glassmorphism theme to your Jellyfin inst
    @import 'https://cdn.jsdelivr.net/gh/alexyle/jellyfin-theme@liquid-glass/glassmorphism/theme.css';
    ```
 
+---
 
-   
+## 🎛️ Customization
+
+Override any CSS custom property from [`glassmorphism/tokens.css`](./glassmorphism/tokens.css) inside `:root` right **after** the `@import` in Jellyfin Custom CSS:
+
+```css
+@import 'https://cdn.jsdelivr.net/gh/alexyle/jellyfin-theme@main/glassmorphism/theme.css';
+
+:root {
+  /* Accent & canvas (RGB triplets) */
+  --jf-prim-primary-main: 168, 85, 247;
+  --jf-prim-canvas: 12, 13, 18;
+  --jf-prim-surface: 28, 30, 38;
+
+  /* Glass opacity & blur */
+  --jf-glass-opacity-card: 0.68;
+  --jf-blur-amount-sm: 14px;
+  --jf-blur-amount-lg: 24px;
+
+  /* Cards */
+  --jf-card-borderRadius: 0.9rem;
+  --jf-card-hover-lift: -6px;
+
+  /* Detail Play button */
+  --jf-play-btn-bg: rgb(var(--jf-prim-primary-main));
+  --jf-play-btn-color: #ffffff;
+
+  /* Music player disc & AlphaPicker */
+  --jf-music-disc-spin-duration: 8s;
+  --jf-music-disc-hole-size: 19%;
+  --jf-alphapicker-width: 2.75rem;
+}
+```
+
+
